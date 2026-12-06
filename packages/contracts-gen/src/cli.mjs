@@ -11,7 +11,7 @@ import { loadContractSpec } from './spec.mjs';
 import { collectFixtureFiles, validateFixtureFile } from './validator.mjs';
 
 const USAGE = [
-  'Usage: pochita-contracts-gen <command> [args...]',
+  'Usage: gojona-contracts-gen <command> [args...]',
   '',
   'Commands:',
   '  generate <spec.json...>                        Emit all configured targets deterministically',

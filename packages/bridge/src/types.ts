@@ -41,7 +41,7 @@ export interface BridgeDiagnosticsSnapshot {
   traceCount: number;
 }
 
-export interface PochitaDebugHandle {
+export interface GojonaDebugHandle {
   readonly getDiagnostics: () => BridgeDiagnosticsSnapshot;
   readonly getRecentTraces: (limit?: number) => BridgeTraceEvent[];
   readonly inspectThemeTokens: () => Record<string, unknown>;
@@ -286,7 +286,8 @@ export interface BridgeClient {
 declare global {
   interface Window {
     ksu?: KsuHostGlobal;
+    __GOJONA_HOST__?: EmbeddedHostGlobal;
     __POCHITA_HOST__?: EmbeddedHostGlobal;
-    __POCHITA_DEBUG__?: PochitaDebugHandle;
+    __GOJONA_DEBUG__?: GojonaDebugHandle;
   }
 }

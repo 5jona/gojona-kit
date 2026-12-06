@@ -1,8 +1,8 @@
 export { createBridge, PLUGIN_INVOKE_WIRE_TIMEOUT_MARGIN_MS } from './createBridge.ts';
 export {
   inspectDomThemeTokens,
-  installPochitaDebugHandle,
-  uninstallPochitaDebugHandle,
+  installGojonaDebugHandle,
+  uninstallGojonaDebugHandle,
 } from './debugHandle.ts';
 export { type DetectRuntimeOptions, detectPluginId, detectRuntime } from './detect.ts';
 export { createBridgeEventSubscriptions, dispatchEventListeners } from './events.ts';
@@ -89,6 +89,7 @@ export type {
   ExecOptions,
   ExecResult,
   GlassTintOverride,
+  GojonaDebugHandle,
   HostEvent,
   HostEventListener,
   InvokeOptions,
@@ -99,7 +100,6 @@ export type {
   PluginBackendState,
   PluginBackendStatePayload,
   PluginScopedEventPayload,
-  PochitaDebugHandle,
   RpcRequest,
   RpcResponse,
   RuntimeEnv,

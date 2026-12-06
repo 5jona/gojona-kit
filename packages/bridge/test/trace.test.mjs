@@ -189,7 +189,7 @@ test('HostTransport tags port vs host transport and marks timeouts with phase=ti
       this.location = { origin: 'https://demo.plugins.sideveil.local', search: '' };
       this.setTimeout = setTimeout;
       this.clearTimeout = clearTimeout;
-      this.__POCHITA_HOST__ = { postMessage: () => {} };
+      this.__GOJONA_HOST__ = { postMessage: () => {} };
     }
   }
 

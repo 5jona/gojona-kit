@@ -2,7 +2,7 @@
 
 Reusable React UI kit, multi-theme design system, host runtime bridge, contract compiler, and shared Vite build preset for Android WebView overlays, KernelSU WebUI modules, and standalone browser dashboards.
 
-See [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md) for the package dependency DAG, primitive lookup matrix, transport/theme pipelines, and Scheme C contract-first codegen rules.
+See [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md) for the package dependency DAG, primitive lookup matrix, transport/theme pipelines, and contract-first codegen rules.
 
 ## Packages
 
@@ -80,7 +80,7 @@ pnpm add -D @gojona/config tailwindcss @tailwindcss/vite vite @vitejs/plugin-rea
 # Optional: Android WebView / KernelSU bridge and SideVeil plugin SDK
 pnpm add @gojona/bridge @gojona/sideveil-sdk
 
-# Optional: Scheme C cross-language contract compiler CLI
+# Optional: Cross-language contract compiler CLI
 pnpm add -D @gojona/contracts-gen
 ```
 

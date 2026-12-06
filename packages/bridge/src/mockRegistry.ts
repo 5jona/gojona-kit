@@ -34,7 +34,7 @@ export function registerMockRpc(namespace: string, handler: MockRpcHandler): () 
 }
 
 function getFileStorageKey(namespace: string, path: string): string {
-  return `pochita:mockfs:${namespace}:${path}`;
+  return `gojona:mockfs:${namespace}:${path}`;
 }
 
 export function mockReadFile(namespace: string, path: string): string | null {

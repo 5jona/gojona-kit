@@ -113,7 +113,7 @@ test('detectPluginId resolves <pluginId>.plugins.sideveil.local when WebMessageL
   const originalWindow = globalThis.window;
   try {
     const fakeWindow = new FakeHostWindow('com.example.weather.plugins.sideveil.local');
-    fakeWindow.__POCHITA_HOST__ = new FakeWebMessageListener();
+    fakeWindow.__GOJONA_HOST__ = new FakeWebMessageListener();
     globalThis.window = fakeWindow;
 
     assert.equal(detectPluginId(), 'com.example.weather');
@@ -152,7 +152,7 @@ test('HostTransport and createBridge support WebViewCompat WebMessageListener, h
       });
     });
   });
-  fakeWindow.__POCHITA_HOST__ = listenerObj;
+  fakeWindow.__GOJONA_HOST__ = listenerObj;
   globalThis.window = fakeWindow;
 
   try {

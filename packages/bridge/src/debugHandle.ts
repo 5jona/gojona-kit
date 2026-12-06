@@ -2,12 +2,12 @@ import { SEMANTIC_THEME_TOKENS } from '@gojona/config/themes';
 import type {
   BridgeDiagnosticsSnapshot,
   BridgeTraceEvent,
-  PochitaDebugHandle,
+  GojonaDebugHandle,
   RuntimeEnv,
 } from './types.ts';
 
 /**
- * Read-only DOM theme token inspector exposed via `window.__POCHITA_DEBUG__`
+ * Read-only DOM theme token inspector exposed via `window.__GOJONA_DEBUG__`
  * using the canonical semantic token list from `@gojona/config/themes`.
  */
 export function inspectDomThemeTokens(): Record<string, unknown> {
@@ -67,18 +67,18 @@ export function inspectDomThemeTokens(): Record<string, unknown> {
 }
 
 /**
- * Installs a frozen read-only `window.__POCHITA_DEBUG__` inspection handle for live CDP diagnostics.
+ * Installs a frozen read-only `window.__GOJONA_DEBUG__` inspection handle for live CDP diagnostics.
  * Exposes `emitHostEvent` strictly in `mock` env only.
  */
-export function installPochitaDebugHandle(options: {
+export function installGojonaDebugHandle(options: {
   env: RuntimeEnv;
   getDiagnostics: () => BridgeDiagnosticsSnapshot;
   getRecentTraces: (limit?: number) => BridgeTraceEvent[];
   emitMockHostEvent?: (event: string, payload?: unknown) => void;
-}): PochitaDebugHandle | null {
+}): GojonaDebugHandle | null {
   if (typeof window === 'undefined') return null;
 
-  const handle: PochitaDebugHandle = Object.freeze({
+  const handle: GojonaDebugHandle = Object.freeze({
     getDiagnostics: () => options.getDiagnostics(),
     getRecentTraces: (limit?: number) => options.getRecentTraces(limit),
     inspectThemeTokens: () => inspectDomThemeTokens(),
@@ -87,16 +87,16 @@ export function installPochitaDebugHandle(options: {
       : {}),
   });
 
-  window.__POCHITA_DEBUG__ = handle;
+  window.__GOJONA_DEBUG__ = handle;
   return handle;
 }
 
 /**
- * Removes `window.__POCHITA_DEBUG__` only if it still references the given handle.
+ * Removes `window.__GOJONA_DEBUG__` only if it still references the given handle.
  */
-export function uninstallPochitaDebugHandle(handle: PochitaDebugHandle | null): void {
+export function uninstallGojonaDebugHandle(handle: GojonaDebugHandle | null): void {
   if (!handle || typeof window === 'undefined') return;
-  if (window.__POCHITA_DEBUG__ === handle) {
-    delete window.__POCHITA_DEBUG__;
+  if (window.__GOJONA_DEBUG__ === handle) {
+    delete window.__GOJONA_DEBUG__;
   }
 }

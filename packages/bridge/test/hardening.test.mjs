@@ -25,7 +25,7 @@ class FakeHostWindow extends EventTarget {
 test('DeferredBridgeDisposer survives React 19 StrictMode mount -> cleanup -> remount and disposes on real unmount', async () => {
   const originalWindow = globalThis.window;
   const fakeWindow = new FakeHostWindow();
-  fakeWindow.__POCHITA_HOST__ = {
+  fakeWindow.__GOJONA_HOST__ = {
     postMessage: (msg) => {
       const req = JSON.parse(msg);
       queueMicrotask(() => {
@@ -141,7 +141,7 @@ test('HostTransport allows WebMessagePort reinstall and flushes queued messages'
 test('HostTransport rejects failed RPCs with structured BridgeRpcError', async () => {
   const originalWindow = globalThis.window;
   const fakeWindow = new FakeHostWindow();
-  fakeWindow.__POCHITA_HOST__ = {
+  fakeWindow.__GOJONA_HOST__ = {
     postMessage: (msg) => {
       const req = JSON.parse(msg);
       queueMicrotask(() => {
@@ -469,7 +469,7 @@ test('createBridge adds PLUGIN_INVOKE_WIRE_TIMEOUT_MARGIN_MS even when invokePlu
         return setTimeout(fn, ms);
       };
       this.sentPayloads = [];
-      this.__POCHITA_HOST__ = {
+      this.__GOJONA_HOST__ = {
         postMessage: (msg) => {
           this.sentPayloads.push(JSON.parse(msg));
         },
@@ -504,7 +504,7 @@ test('createBridge adds PLUGIN_INVOKE_WIRE_TIMEOUT_MARGIN_MS even when invokePlu
     bridge.dispose();
 
     // WebSocket closing during handshake must reject cleanly without unhandledRejection
-    delete fakeWindow.__POCHITA_HOST__;
+    delete fakeWindow.__GOJONA_HOST__;
     class ClosingHandshakeWebSocket {
       static OPEN = 1;
       constructor(url) {

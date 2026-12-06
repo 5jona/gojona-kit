@@ -51,6 +51,10 @@ test('detectRuntime resolves mock by default and respects allowUrlOverride const
     globalThis.window.ksu = { exec: () => {} };
     assert.equal(detectRuntime({ allowUrlOverride: false }), 'ksu');
 
+    globalThis.window.__GOJONA_HOST__ = {};
+    assert.equal(detectRuntime({ allowUrlOverride: false }), 'host');
+
+    delete globalThis.window.__GOJONA_HOST__;
     globalThis.window.__POCHITA_HOST__ = {};
     assert.equal(detectRuntime({ allowUrlOverride: false }), 'host');
   } finally {
@@ -136,7 +140,7 @@ test('HostTransport rejects untrusted origins and accepts valid responses/events
       this.setTimeout = setTimeout;
       this.clearTimeout = clearTimeout;
       this.lastSentPayload = null;
-      this.__POCHITA_HOST__ = {
+      this.__GOJONA_HOST__ = {
         postMessage: (msg) => {
           this.lastSentPayload = msg;
         },
@@ -400,7 +404,7 @@ test('createThemeSyncDeduplicator deduplicates consecutive identical payloads, r
   });
 });
 
-test('detectPluginId detects id from override, window.__POCHITA_HOST__, and query params', () => {
+test('detectPluginId detects id from override, window.__GOJONA_HOST__, and query params', () => {
   const originalWindow = globalThis.window;
 
   try {
@@ -413,12 +417,12 @@ test('detectPluginId detects id from override, window.__POCHITA_HOST__, and quer
     };
     assert.equal(detectPluginId(), 'query.plugin');
 
-    globalThis.window.__POCHITA_HOST__ = {
+    globalThis.window.__GOJONA_HOST__ = {
       pluginId: 'global.plugin',
     };
     assert.equal(detectPluginId(), 'global.plugin');
 
-    globalThis.window.__POCHITA_HOST__.getPluginId = () => 'func.plugin';
+    globalThis.window.__GOJONA_HOST__.getPluginId = () => 'func.plugin';
     assert.equal(detectPluginId(), 'func.plugin');
 
     // Explicit override takes precedence over window
@@ -546,7 +550,7 @@ test('createBridge forwards per-call timeoutMs in invokePlugin payload and adds 
       };
       this.clearTimeout = clearTimeout;
       this.sentPayloads = [];
-      this.__POCHITA_HOST__ = {
+      this.__GOJONA_HOST__ = {
         postMessage: (msg) => {
           this.sentPayloads.push(JSON.parse(msg));
         },

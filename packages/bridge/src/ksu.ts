@@ -23,7 +23,7 @@ export function ksuExec(cmd: string, options: ExecOptions = {}): Promise<ExecRes
 
     const winBag = window as unknown as Record<string, unknown>;
     const timeoutMs = options.timeoutMs ?? 8000;
-    const cbName = `__pochita_ksu_cb_${Date.now()}_${++ksuCallbackSeq}`;
+    const cbName = `__gojona_ksu_cb_${Date.now()}_${++ksuCallbackSeq}`;
     let settled = false;
 
     const cleanup = () => {
@@ -110,7 +110,7 @@ export async function ksuWriteFileAtomic(
   content: string,
   options: WriteFileAtomicOptions = {},
 ): Promise<ExecResult> {
-  let delimiter = `__POCHITA_EOF_${Date.now()}_${Math.random().toString(36).slice(2, 8)}__`;
+  let delimiter = `__GOJONA_EOF_${Date.now()}_${Math.random().toString(36).slice(2, 8)}__`;
   while (content.includes(delimiter)) {
     delimiter += '_X';
   }

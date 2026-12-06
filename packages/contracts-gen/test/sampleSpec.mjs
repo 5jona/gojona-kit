@@ -11,7 +11,7 @@ export function createSampleSpec() {
         tsName: 'PROTOCOL_CONSTANTS',
         items: {
           VERSION: { value: 1, type: 'u16', doc: 'Wire schema version.' },
-          CHANNEL_NAME: { value: 'pochita.ipc', type: 'string' },
+          CHANNEL_NAME: { value: 'gojona.ipc', type: 'string' },
           DEFAULT_RATIO: { value: 1, type: 'f64' },
           ENABLED_BY_DEFAULT: { value: true, type: 'bool' },
         },

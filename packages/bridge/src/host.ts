@@ -1,3 +1,4 @@
+import { getEmbeddedHostGlobal } from './detect.ts';
 import { dispatchEventListeners, subscribeEventListener } from './events.ts';
 import { HostHandshakeTracker, sendHostAttachBootstrap } from './hostHandshake.ts';
 import {
@@ -45,7 +46,7 @@ export interface HostTransportOptions {
 
 /**
  * Persistent JSON-RPC transport for embedded Android WebView containers.
- * Supports injected `MessagePort` / `window.__POCHITA_HOST__.postMessage` channels
+ * Supports injected `MessagePort` / `window.__GOJONA_HOST__.postMessage` channels
  * and loopback WebSocket fallback with transparent reconnection.
  */
 export class HostTransport {
@@ -64,8 +65,8 @@ export class HostTransport {
   private disposed = false;
 
   constructor(options: HostTransportOptions = {}) {
-    const wsUrl =
-      options.wsUrl ?? (typeof window !== 'undefined' ? window.__POCHITA_HOST__?.wsUrl : undefined);
+    const hostGlobal = getEmbeddedHostGlobal();
+    const wsUrl = options.wsUrl ?? hostGlobal?.wsUrl;
     this.defaultTimeoutMs = options.timeoutMs ?? 8000;
     this.allowedOrigins = options.allowedOrigins;
     this.tracer = new BridgeTracer(options.onTrace, options.traceBufferSize, options.traceStore);
@@ -78,11 +79,10 @@ export class HostTransport {
 
     if (typeof window !== 'undefined') {
       window.addEventListener('message', this.handleWindowMessage);
-      const host = window.__POCHITA_HOST__;
-      if (host && typeof host.addEventListener === 'function') {
-        this.boundHostListener = host;
-        host.addEventListener('message', this.handleHostListenerMessage);
-        sendHostAttachBootstrap(host);
+      if (hostGlobal && typeof hostGlobal.addEventListener === 'function') {
+        this.boundHostListener = hostGlobal;
+        hostGlobal.addEventListener('message', this.handleHostListenerMessage);
+        sendHostAttachBootstrap(hostGlobal);
       }
     }
   }
@@ -182,7 +182,7 @@ export class HostTransport {
       return;
     }
     if (this.portChannel.send(payload)) return;
-    const host = typeof window !== 'undefined' ? window.__POCHITA_HOST__ : undefined;
+    const host = getEmbeddedHostGlobal();
     if (typeof host?.postMessage === 'function') {
       host.postMessage(payload);
       return;
@@ -251,7 +251,7 @@ export class HostTransport {
   getChannelKind(): BridgeChannelKind {
     if (this.boundHostListener !== null) return 'web-message-listener';
     if (this.portChannel.hasPort()) return 'port';
-    const host = typeof window !== 'undefined' ? window.__POCHITA_HOST__ : undefined;
+    const host = getEmbeddedHostGlobal();
     if (typeof host?.postMessage === 'function') {
       return typeof host.addEventListener === 'function' ? 'web-message-listener' : 'js-interface';
     }

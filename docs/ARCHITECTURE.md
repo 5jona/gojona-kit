@@ -7,7 +7,7 @@
 | Path                      | Package / Role          | Key Entry Points                                                                                                                |
 | ------------------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
 | `packages/config/`        | `@gojona/config`        | `index.mjs` (Vite preset with exact-regex `GOJONA_KIT_ROOT` aliases), `themes.mjs` (SSOT), `biome.base.json`, `register-ts.mjs` |
-| `packages/contracts-gen/` | `@gojona/contracts-gen` | `src/cli.mjs` (`pochita-contracts-gen`), `contract.schema.json`, `src/diff.mjs`, emitters, `src/validator.mjs`                  |
+| `packages/contracts-gen/` | `@gojona/contracts-gen` | `src/cli.mjs` (`gojona-contracts-gen`), `contract.schema.json`, `src/diff.mjs`, emitters, `src/validator.mjs`                   |
 | `packages/bridge/`        | `@gojona/bridge`        | `src/index.ts`, `src/core.ts` (React-free), `src/detect.ts`, `src/host.ts`, `src/ksu.ts`, `src/mock.ts`, `src/trace.ts`         |
 | `packages/ui/`            | `@gojona/ui`            | `src/index.ts`, `src/components/tabPagerCommitState.ts`, `src/theme/tokens.ts`, `src/styles/index.css`                          |
 | `packages/sdk/`           | `@gojona/sideveil-sdk`  | `src/index.ts`, `src/core.ts` (React-free), `src/PluginContext.ts`, `src/typedClient.ts`, `src/hooks.ts`, `src/theme.ts`        |
@@ -96,16 +96,16 @@
 | Vite + Tailwind v4 preset | `createViteConfig`, `themeBootstrapPlugin`, `DEFAULT_KIT_ROOT`                     | Sets `base: './'`, offline asset paths, and `GOJONA_KIT_ROOT` fs allowlist      |
 | Shared lint & TS runner   | `@gojona/config/biome.json`, `@gojona/config/register-ts`, `@gojona/config/themes` | Shared Biome preset, native Node TS hook, and `THEME_IDS` SSOT                  |
 | Contract meta schema      | `packages/contracts-gen/contract.schema.json`                                      | JSON Schema Draft 2020-12 spec for `*.contract.json` (`$schema` authoring)      |
-| Contract codegen & check  | `pochita-contracts-gen generate`, `pochita-contracts-gen check`                    | Zero-dependency Rust/Kotlin/TS/JSON Schema emitter and drift detector           |
-| Breaking-change diff      | `pochita-contracts-gen diff [--json] <base> <head>`, `diffContractSpecs`           | Deterministic `buf breaking`-style compatibility gate across contract revisions |
-| Wire fixture validation   | `pochita-contracts-gen validate-fixtures`                                          | Pure JS JSON Schema subset validator for positive and expected-invalid fixtures |
+| Contract codegen & check  | `gojona-contracts-gen generate`, `gojona-contracts-gen check`                      | Zero-dependency Rust/Kotlin/TS/JSON Schema emitter and drift detector           |
+| Breaking-change diff      | `gojona-contracts-gen diff [--json] <base> <head>`, `diffContractSpecs`            | Deterministic `buf breaking`-style compatibility gate across contract revisions |
+| Wire fixture validation   | `gojona-contracts-gen validate-fixtures`                                           | Pure JS JSON Schema subset validator for positive and expected-invalid fixtures |
 
 ## 4. Runtime Detection & `HostTransport` Architecture
 
 `detectRuntime(options)` resolves the active runtime in strict precedence order:
 
 1. Explicit override when `allowUrlOverride === true` (`?env=host|ksu|mock|browser`).
-2. `window.__POCHITA_HOST__` defined -> `'host'` (embedded Android WebView container).
+2. `window.__GOJONA_HOST__` (or legacy `window.__POCHITA_HOST__`) defined -> `'host'` (embedded Android WebView container).
 3. `window.ksu?.exec` function defined -> `'ksu'` (KernelSU WebUI shell bridge).
 4. Vite development build (`import.meta.env.DEV`) with `allowUrlOverride !== false` -> optional `?env=` query fallback.
 5. Default fallback -> `'mock'` (`MockTransport`).
@@ -115,7 +115,7 @@
 ```text
   WebUI Caller ──► createBridge() / HostTransport.invoke()
                          │
-                         ├─ 1. Bound WebMessageListener (window.__POCHITA_HOST__.postMessage)
+                         ├─ 1. Bound WebMessageListener (window.__GOJONA_HOST__.postMessage)
                          │     (sends host.attach{channel:'listener'}; closes any late MessagePort)
                          ├─ 2. PortChannel (upgraded MessagePort via window.postMessage, fallback when no listener)
                          ├─ 3. WebSocketChannel (loopback wsUrl fallback)
@@ -150,9 +150,9 @@
    - Place custom component CSS inside `@layer components` or `@layer base` (never unlayered overrides of Tailwind utilities).
    - Never append hex alpha suffixes to CSS variables in JS; use `color-mix(in oklab, ...)` in CSS and `readThemeToken()` + `colorWithAlpha()` in Canvas/WebGPU code.
 
-## 6. Scheme C Contract-First Codegen (`@gojona/contracts-gen`)
+## 6. Contract-First Codegen (`@gojona/contracts-gen`)
 
-Cross-repo IPC schemas, RPC methods, event payloads, enums, and protocol constants follow Scheme C contract-first code generation so Rust daemons, Android/Kotlin hosts, and TypeScript WebUIs derive from declarative `*.contract.json` (`schemaVersion: 1`) specifications.
+Cross-repo IPC schemas, RPC methods, event payloads, enums, and protocol constants follow declarative contract-first code generation so Rust daemons, Android/Kotlin hosts, and TypeScript WebUIs derive from `*.contract.json` (`schemaVersion: 1`) specifications.
 
 ```text
   *.contract.json (SSOT: constants, enums, structs, taggedUnions, rpcs, events)
@@ -171,8 +171,8 @@ Cross-repo IPC schemas, RPC methods, event payloads, enums, and protocol constan
 - **Cross-Repo SSOT Invariants**:
   - Every `*.contract.json` spec may reference `packages/contracts-gen/contract.schema.json` via `"$schema"` for IDE validation and autocompletion against the Draft 2020-12 meta schema.
   - Every generated file begins with `@generated by @gojona/contracts-gen — DO NOT EDIT`. Never hand-edit generated files; edit the `*.contract.json` source and regenerate.
-  - Downstream CI runs `pochita-contracts-gen check <spec.json...>` to fail builds immediately on any byte-level drift, and `pochita-contracts-gen diff [--json] <base-spec.json> <head-spec.json>` (`diffContractSpecs`) to block breaking wire evolutions (removed/changed constants, enums, structs, fields, tagged-union tags/variants, RPC methods/types, or event wires/payloads) while allowing additive non-breaking changes.
-  - Golden positive and negative wire fixtures are validated via `pochita-contracts-gen validate-fixtures <schema.json> <fixtures...>` against `$defs/<TypeName>`.
+  - Downstream CI runs `gojona-contracts-gen check <spec.json...>` to fail builds immediately on any byte-level drift, and `gojona-contracts-gen diff [--json] <base-spec.json> <head-spec.json>` (`diffContractSpecs`) to block breaking wire evolutions (removed/changed constants, enums, structs, fields, tagged-union tags/variants, RPC methods/types, or event wires/payloads) while allowing additive non-breaking changes.
+  - Golden positive and negative wire fixtures are validated via `gojona-contracts-gen validate-fixtures <schema.json> <fixtures...>` against `$defs/<TypeName>`.
   - Plugin WebUIs bind generated `*RpcMethodMap` / `*EventPayloadMap` interfaces directly to `createTypedPluginClient` / `useTypedPluginClient` (or single-method `usePluginInvoke`) for compile-time-typed, per-method-timeout RPC calls and event subscriptions with zero `useState` re-render overhead.
 
 ## 7. Build, Verification & Standards Gates

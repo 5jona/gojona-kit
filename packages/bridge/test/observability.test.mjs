@@ -11,7 +11,7 @@ test('HostTransport emits trace events for rpc, event.in, port.installed, and po
       this.location = { origin: 'https://demo.plugins.sideveil.local', search: '' };
       this.setTimeout = setTimeout;
       this.clearTimeout = clearTimeout;
-      this.__POCHITA_HOST__ = {
+      this.__GOJONA_HOST__ = {
         postMessage: () => {},
       };
     }
@@ -148,7 +148,7 @@ test('MockTransport supports latencyMs, InvokeOptions.timeoutMs, fault injection
   assert.equal(transport.getDiagnostics().disposed, true);
 });
 
-test('createBridge installs frozen window.__POCHITA_DEBUG__ with emitHostEvent only in mock env and cleans up on dispose', () => {
+test('createBridge installs frozen window.__GOJONA_DEBUG__ with emitHostEvent only in mock env and cleans up on dispose', () => {
   const originalWindow = globalThis.window;
   globalThis.window = {
     location: { origin: 'https://demo.plugins.sideveil.local', search: '' },
@@ -161,7 +161,7 @@ test('createBridge installs frozen window.__POCHITA_DEBUG__ with emitHostEvent o
   try {
     // Mock env exposes emitHostEvent
     const mockBridge = createBridge({ forceEnv: 'mock', pluginId: 'demo.mock' });
-    const mockDebug = globalThis.window.__POCHITA_DEBUG__;
+    const mockDebug = globalThis.window.__GOJONA_DEBUG__;
     assert.ok(mockDebug);
     assert.equal(Object.isFrozen(mockDebug), true);
     assert.equal(typeof mockDebug.getDiagnostics, 'function');
@@ -177,16 +177,16 @@ test('createBridge installs frozen window.__POCHITA_DEBUG__ with emitHostEvent o
     assert.deepEqual(received, { hello: 'world' });
     assert.equal(mockDebug.getDiagnostics().env, 'mock');
     mockBridge.dispose();
-    assert.equal(globalThis.window.__POCHITA_DEBUG__, undefined);
+    assert.equal(globalThis.window.__GOJONA_DEBUG__, undefined);
 
     // Host env must NOT expose emitHostEvent
     const hostBridge = createBridge({ forceEnv: 'host', pluginId: 'demo.host' });
-    const hostDebug = globalThis.window.__POCHITA_DEBUG__;
+    const hostDebug = globalThis.window.__GOJONA_DEBUG__;
     assert.ok(hostDebug);
     assert.equal(hostDebug.emitHostEvent, undefined);
     assert.equal(hostDebug.getDiagnostics().env, 'host');
     hostBridge.dispose();
-    assert.equal(globalThis.window.__POCHITA_DEBUG__, undefined);
+    assert.equal(globalThis.window.__GOJONA_DEBUG__, undefined);
   } finally {
     if (originalWindow !== undefined) {
       globalThis.window = originalWindow;
@@ -201,7 +201,7 @@ test('HostTransport replays sticky hydration events to late React useEffect subs
   const listeners = new Set();
   globalThis.window = {
     location: { href: 'https://strata.manager.plugins.sideveil.local/web/index.html', search: '' },
-    __POCHITA_HOST__: {
+    __GOJONA_HOST__: {
       postMessage: () => {},
       addEventListener: (_type, fn) => listeners.add(fn),
       removeEventListener: (_type, fn) => listeners.delete(fn),
@@ -280,7 +280,7 @@ test('MockTransport replays sticky hydration events and browser forceEnv exposes
   };
   try {
     const browserBridge = createBridge({ forceEnv: 'browser', pluginId: 'demo.browser' });
-    assert.equal(typeof globalThis.window.__POCHITA_DEBUG__?.emitHostEvent, 'function');
+    assert.equal(typeof globalThis.window.__GOJONA_DEBUG__?.emitHostEvent, 'function');
     browserBridge.dispose();
 
     // HostTransport timeout works even when window.setTimeout is omitted

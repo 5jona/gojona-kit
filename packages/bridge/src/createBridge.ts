@@ -1,4 +1,4 @@
-import { installPochitaDebugHandle, uninstallPochitaDebugHandle } from './debugHandle.ts';
+import { installGojonaDebugHandle, uninstallGojonaDebugHandle } from './debugHandle.ts';
 import { detectPluginId, detectRuntime } from './detect.ts';
 import { createBridgeEventSubscriptions } from './events.ts';
 import { HostTransport } from './host.ts';
@@ -246,7 +246,7 @@ export function createBridge(options: BridgeOptions = {}): BridgeClient {
   const clearTraceEntries = () => sharedTraceStore.clear();
   const subscribeTrace = (listener: BridgeTraceListener) => sharedTraceStore.subscribe(listener);
 
-  const debugHandle = installPochitaDebugHandle({
+  const debugHandle = installGojonaDebugHandle({
     env,
     getDiagnostics,
     getRecentTraces: getTraceEntries,
@@ -261,7 +261,7 @@ export function createBridge(options: BridgeOptions = {}): BridgeClient {
     unsubscribeOnTrace?.();
     unsubscribeMockReady?.();
     mockHandshake?.dispose('Bridge disposed before host.ready handshake arrived');
-    uninstallPochitaDebugHandle(debugHandle);
+    uninstallGojonaDebugHandle(debugHandle);
     hostTransport?.dispose();
     if (ownsMockTransport) {
       mockTransport?.dispose();

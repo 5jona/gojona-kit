@@ -1,4 +1,10 @@
-import type { RuntimeEnv } from './types.ts';
+import type { EmbeddedHostGlobal, RuntimeEnv } from './types.ts';
+
+/** Returns the active embedded host global (`__GOJONA_HOST__` or legacy `__POCHITA_HOST__`). */
+export function getEmbeddedHostGlobal(): EmbeddedHostGlobal | undefined {
+  if (typeof window === 'undefined') return undefined;
+  return window.__GOJONA_HOST__ ?? window.__POCHITA_HOST__;
+}
 
 export interface DetectRuntimeOptions {
   /**
@@ -48,7 +54,7 @@ export function detectRuntime(options: DetectRuntimeOptions = {}): RuntimeEnv {
     if (forced) return forced;
   }
 
-  if (typeof window.__POCHITA_HOST__ !== 'undefined') {
+  if (typeof getEmbeddedHostGlobal() !== 'undefined') {
     return 'host';
   }
 
@@ -72,17 +78,14 @@ const PLUGIN_ORIGIN_SUFFIX = '.plugins.sideveil.local';
 
 /**
  * Detects the active plugin identifier if running inside a SideVeil plugin container.
- * Inspects explicit override, `window.__POCHITA_HOST__`, virtual origin hostname
+ * Inspects explicit override, `window.__GOJONA_HOST__` (or `__POCHITA_HOST__`), virtual origin hostname
  * (`<pluginId>.plugins.sideveil.local`), and `?pluginId=` URL parameter.
  */
 export function detectPluginId(override?: string): string | null {
   if (override && override.trim().length > 0) {
     return override.trim();
   }
-  if (typeof window === 'undefined') {
-    return null;
-  }
-  const host = window.__POCHITA_HOST__;
+  const host = getEmbeddedHostGlobal();
   if (host) {
     if (typeof host.getPluginId === 'function') {
       try {
