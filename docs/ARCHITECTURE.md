@@ -4,15 +4,15 @@
 
 ## 1. Repository Layout & Entry Points
 
-| Path                      | Package / Role          | Key Entry Points                                                                                                                 |
-| ------------------------- | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| `packages/config/`        | `@gojona/config`        | `index.mjs` (Vite preset with exact-regex `POCHITA_KIT_ROOT` aliases), `themes.mjs` (SSOT), `biome.base.json`, `register-ts.mjs` |
-| `packages/contracts-gen/` | `@gojona/contracts-gen` | `src/cli.mjs` (`pochita-contracts-gen`), `contract.schema.json`, `src/diff.mjs`, emitters, `src/validator.mjs`                   |
-| `packages/bridge/`        | `@gojona/bridge`        | `src/index.ts`, `src/core.ts` (React-free), `src/detect.ts`, `src/host.ts`, `src/ksu.ts`, `src/mock.ts`, `src/trace.ts`          |
-| `packages/ui/`            | `@gojona/ui`            | `src/index.ts`, `src/components/tabPagerCommitState.ts`, `src/theme/tokens.ts`, `src/styles/index.css`                           |
-| `packages/sdk/`           | `@gojona/sideveil-sdk`  | `src/index.ts`, `src/core.ts` (React-free), `src/PluginContext.ts`, `src/typedClient.ts`, `src/hooks.ts`, `src/theme.ts`         |
-| `apps/playground/`        | `@gojona/playground`    | Dual-viewport workbench and live theme/component preview                                                                         |
-| `test/standards.test.mjs` | Repo Quality Gate       | Enforces line limits, `THEME_IDS` SSOT, zero hex colors, `import type`, `dist/` sync, and workspace version parity               |
+| Path                      | Package / Role          | Key Entry Points                                                                                                                |
+| ------------------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `packages/config/`        | `@gojona/config`        | `index.mjs` (Vite preset with exact-regex `GOJONA_KIT_ROOT` aliases), `themes.mjs` (SSOT), `biome.base.json`, `register-ts.mjs` |
+| `packages/contracts-gen/` | `@gojona/contracts-gen` | `src/cli.mjs` (`pochita-contracts-gen`), `contract.schema.json`, `src/diff.mjs`, emitters, `src/validator.mjs`                  |
+| `packages/bridge/`        | `@gojona/bridge`        | `src/index.ts`, `src/core.ts` (React-free), `src/detect.ts`, `src/host.ts`, `src/ksu.ts`, `src/mock.ts`, `src/trace.ts`         |
+| `packages/ui/`            | `@gojona/ui`            | `src/index.ts`, `src/components/tabPagerCommitState.ts`, `src/theme/tokens.ts`, `src/styles/index.css`                          |
+| `packages/sdk/`           | `@gojona/sideveil-sdk`  | `src/index.ts`, `src/core.ts` (React-free), `src/PluginContext.ts`, `src/typedClient.ts`, `src/hooks.ts`, `src/theme.ts`        |
+| `apps/playground/`        | `@gojona/playground`    | Dual-viewport workbench and live theme/component preview                                                                        |
+| `test/standards.test.mjs` | Repo Quality Gate       | Enforces line limits, `THEME_IDS` SSOT, zero hex colors, `import type`, `dist/` sync, and workspace version parity              |
 
 ## 2. Package Dependency DAG & Forbidden Reverse Edges
 
@@ -37,7 +37,7 @@
 
 ### Layering Rules & Forbidden Reverse Edges
 
-- `@gojona/config` has zero internal package dependencies; it owns `THEME_IDS`, `DEFAULT_THEME_ID`, `createThemeBootstrapScript`, `createPochitaViteConfig`, and `biome.base.json`.
+- `@gojona/config` has zero internal package dependencies; it owns `THEME_IDS`, `DEFAULT_THEME_ID`, `createThemeBootstrapScript`, `createViteConfig`, and `biome.base.json`.
 - `@gojona/contracts-gen` is strictly standalone with zero runtime npm dependencies (pure Node ESM) so downstream Rust, Android/Kotlin, and TypeScript repos can execute codegen and fixture validation without installing React or Vite.
 - `@gojona/ui` depends only on `@gojona/config` (and headless UI peers). **Forbidden**: importing `@gojona/bridge`, `@gojona/sideveil-sdk`, or host-specific domain logic.
 - `@gojona/bridge` has zero runtime dependencies on sibling packages (`@gojona/config` is dev-only for Node TS test registration). **Forbidden**: importing `@gojona/ui` or `@gojona/sideveil-sdk`.
@@ -50,7 +50,7 @@
 
 | Capability                 | Canonical Primitive                                                                               | Notes                                                                                                                             |
 | -------------------------- | ------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| Responsive container shell | `AppShell`                                                                                        | Provides `@container` (`pochita-shell`) breakpoints, header modes, and surface framing                                            |
+| Responsive container shell | `AppShell`                                                                                        | Provides `@container` (`gk-shell`) breakpoints, header modes, and surface framing                                                 |
 | Buttons, inputs & toggles  | `Button`, `Input`, `Switch`, `Slider`                                                             | Accessible defaults; `Slider` supports preset chips                                                                               |
 | Selections & navigation    | `SegmentedControl`, `FilterChips`, `Tabs` (`TabsList`, `TabsTrigger`, `TabsContent`)              | Single/multi-select chips and Radix-backed tabs with horizontal swipe switching (`swipeable`, `edgeGuardPx`, `data-swipe-ignore`) |
 | Cards, settings & tiles    | `Card` (`CardHeader`, `CardTitle`, `CardDescription`, `CardContent`), `SettingRow`, `ControlTile` | Semantic glass surfaces, rows, and quick-action tiles                                                                             |
@@ -93,7 +93,7 @@
 
 | Capability                | Canonical Primitive / CLI                                                          | Notes                                                                           |
 | ------------------------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| Vite + Tailwind v4 preset | `createPochitaViteConfig`, `pochitaThemeBootstrapPlugin`, `DEFAULT_KIT_ROOT`       | Sets `base: './'`, offline asset paths, and `POCHITA_KIT_ROOT` fs allowlist     |
+| Vite + Tailwind v4 preset | `createViteConfig`, `themeBootstrapPlugin`, `DEFAULT_KIT_ROOT`                     | Sets `base: './'`, offline asset paths, and `GOJONA_KIT_ROOT` fs allowlist      |
 | Shared lint & TS runner   | `@gojona/config/biome.json`, `@gojona/config/register-ts`, `@gojona/config/themes` | Shared Biome preset, native Node TS hook, and `THEME_IDS` SSOT                  |
 | Contract meta schema      | `packages/contracts-gen/contract.schema.json`                                      | JSON Schema Draft 2020-12 spec for `*.contract.json` (`$schema` authoring)      |
 | Contract codegen & check  | `pochita-contracts-gen generate`, `pochita-contracts-gen check`                    | Zero-dependency Rust/Kotlin/TS/JSON Schema emitter and drift detector           |
@@ -131,7 +131,7 @@
 ```text
   index.html (<meta name="color-scheme" content="light dark">)
        │
-       ▼  pochitaThemeBootstrapPlugin (inline <script> before CSS/JS)
+       ▼  themeBootstrapPlugin (inline <script> before CSS/JS)
   document.documentElement (data-theme, data-surface, meta color-scheme)
        │
        ▼  <ThemeProvider syncEnabled={hydrated}>
@@ -141,8 +141,8 @@
   Host Container Backdrop (container.action { type: 'syncTheme', payload })
 ```
 
-1. **SSOT Registry**: `packages/config/themes.mjs` owns `THEME_IDS` (`coloros-glass`, `modern-saas-dark`), `DEFAULT_THEME_ID`, storage keys (`pochita:theme`, `pochita:color-scheme`), and `createThemeBootstrapScript(surface)`. `test/standards.test.mjs` asserts 1:1 parity across `THEME_IDS`, `packages/ui/src/theme/registry.ts`, and `packages/ui/src/styles/themes/*.css`.
-2. **Pre-Paint Injection**: `createPochitaViteConfig` registers `pochitaThemeBootstrapPlugin(surface)`, injecting the synchronous bootstrap `<script>` immediately after `<meta name="color-scheme" content="light dark">` so `data-theme`, `data-surface`, and color-scheme metadata resolve before stylesheets load.
+1. **SSOT Registry**: `packages/config/themes.mjs` owns `THEME_IDS` (`frosted-glass`, `modern-saas-dark`), `DEFAULT_THEME_ID`, storage keys (`gojona:theme`, `gojona:color-scheme`), and `createThemeBootstrapScript(surface)`. `test/standards.test.mjs` asserts 1:1 parity across `THEME_IDS`, `packages/ui/src/theme/registry.ts`, and `packages/ui/src/styles/themes/*.css`.
+2. **Pre-Paint Injection**: `createViteConfig` registers `themeBootstrapPlugin(surface)`, injecting the synchronous bootstrap `<script>` immediately after `<meta name="color-scheme" content="light dark">` so `data-theme`, `data-surface`, and color-scheme metadata resolve before stylesheets load.
 3. **Hydration-Safe Sync**: `<ThemeProvider>` syncs state to `document.documentElement`. Daemon-backed WebViews pass `syncEnabled={hydrated}` to prevent stale `localStorage` values from flashing native container backdrops before authoritative config arrives. `useContainerThemeSync` deduplicates `syncTheme` actions via `buildThemeSyncKey(payload)`.
 4. **Native Glass & Semantic Token Rules**:
    - Under `data-surface="native-glass"`, `native-glass.css` sets `--surface-canvas` and `--surface-panel` to `transparent` for hardware-blurred hosts while floating overlays bind `--surface-toast`.

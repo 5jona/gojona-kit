@@ -93,7 +93,7 @@ export default function App() {
                   <div>
                     <div className="flex items-center gap-2">
                       <span className="text-sm font-semibold text-[var(--text-primary)]">
-                        Pochita WebUI Kit · 组件与主题联调工作台
+                        Gojona UI Kit · 组件与主题联调工作台
                       </span>
                       <Badge variant="accent">React 19 · Tailwind v4</Badge>
                     </div>

@@ -85,12 +85,12 @@ pnpm add -D @gojona/contracts-gen
 ```
 
 1. **Compiled `dist/` package exports**: `@gojona/ui`, `@gojona/bridge`, and `@gojona/sideveil-sdk` ship precompiled ESM `dist/*.js` and `dist/*.d.ts` artifacts alongside `src/styles` (`@gojona/ui/styles.css` includes `@source` directives so Tailwind CSS v4 scans component classes automatically from `node_modules`).
-2. **Vite configuration**: import `createPochitaViteConfig` directly from `@gojona/config` (override `POCHITA_KIT_ROOT` only when linking against a local checkout):
+2. **Vite configuration**: import `createViteConfig` directly from `@gojona/config` (override `GOJONA_KIT_ROOT` only when linking against a local checkout):
 
    ```javascript
-   import { createPochitaViteConfig } from '@gojona/config';
+   import { createViteConfig } from '@gojona/config';
 
-   export default createPochitaViteConfig({
+   export default createViteConfig({
      surface: 'standalone', // or 'native-glass' for SideVeil drawers
    });
    ```

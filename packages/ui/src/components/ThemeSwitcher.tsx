@@ -16,7 +16,7 @@ export interface ThemeSwitcherProps {
 }
 
 /**
- * Interactive theme selector (`ColorOS Glass` / `Modern SaaS Dark`) paired with
+ * Interactive theme selector (`Frosted Glass` / `Modern SaaS Dark`) paired with
  * a tri-state color-scheme selector (`System` showing resolved scheme, `Light`, `Dark`).
  */
 export function ThemeSwitcher({
@@ -51,7 +51,7 @@ export function ThemeSwitcher({
   if (compact) {
     return (
       <div
-        data-pochita="theme-switcher"
+        data-gk="theme-switcher"
         data-variant="compact"
         data-testid={dataTestId}
         className={cn('flex min-w-0 flex-col gap-2', className)}
@@ -71,10 +71,10 @@ export function ThemeSwitcher({
                 data-theme-option={item.id}
                 data-state={active ? 'active' : 'inactive'}
                 className={cn(
-                  'pochita-switcher-pill flex min-w-0 cursor-pointer items-center justify-between gap-1 rounded-[var(--radius-control)] px-2 py-1.5 text-left text-[11px] font-medium transition-[color,background-color,border-color,opacity,box-shadow] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]',
+                  'gk-switcher-pill flex min-w-0 cursor-pointer items-center justify-between gap-1 rounded-[var(--radius-control)] px-2 py-1.5 text-left text-[11px] font-medium transition-[color,background-color,border-color,opacity,box-shadow] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]',
                   active
-                    ? 'pochita-switcher-pill-active bg-[var(--accent-soft)] text-[var(--text-primary)] ring-1 ring-inset ring-[color-mix(in_oklab,var(--accent)_45%,transparent)]'
-                    : 'bg-[var(--surface-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]',
+                    ? 'gk-switcher-pill-active bg-[color-mix(in_oklab,var(--accent)_14%,var(--surface-pill-active))] text-[var(--text-primary)] ring-1 ring-inset ring-[color-mix(in_oklab,var(--accent)_50%,transparent)] shadow-xs'
+                    : 'bg-[var(--surface-track)] text-[var(--text-secondary)] hover:bg-[color-mix(in_oklab,var(--surface-pill-active)_55%,transparent)] hover:text-[var(--text-primary)]',
                 )}
               >
                 <span className="truncate">{item.name}</span>
@@ -90,7 +90,7 @@ export function ThemeSwitcher({
 
         <fieldset
           aria-label="明暗色彩模式"
-          className="pochita-switcher-group m-0 inline-flex w-full min-w-0 items-center gap-1 overflow-x-auto rounded-[var(--radius-control)] border-0 bg-[var(--surface-elevated)] p-1 [scrollbar-width:none]"
+          className="gk-switcher-group m-0 inline-flex w-full min-w-0 items-center gap-1 overflow-x-auto rounded-[var(--radius-control)] border-0 bg-[var(--surface-track)] p-1 [scrollbar-width:none]"
         >
           {colorOptions.map((opt) => {
             const Icon = opt.icon;
@@ -106,7 +106,7 @@ export function ThemeSwitcher({
                 className={cn(
                   'inline-flex min-w-0 flex-1 cursor-pointer items-center justify-center gap-1 rounded-[calc(var(--radius-control)-3px)] px-2 py-1.5 text-xs font-medium whitespace-nowrap transition-[color,background-color,border-color,opacity,box-shadow] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]',
                   active
-                    ? 'bg-[var(--surface-card)] text-[var(--text-primary)] shadow-xs'
+                    ? 'bg-[var(--surface-pill-active)] text-[var(--text-primary)] ring-1 ring-inset ring-[var(--border-hairline)] shadow-xs'
                     : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]',
                 )}
               >
@@ -122,7 +122,7 @@ export function ThemeSwitcher({
 
   return (
     <div
-      data-pochita="theme-switcher"
+      data-gk="theme-switcher"
       data-variant="full"
       data-testid={dataTestId}
       className={cn('flex min-w-0 flex-col gap-3', className)}
@@ -180,7 +180,7 @@ export function ThemeSwitcher({
 
       <fieldset
         aria-label="明暗色彩模式"
-        className="m-0 inline-flex w-full min-w-0 items-center gap-1 overflow-x-auto rounded-[var(--radius-control)] border border-[var(--border-hairline)] bg-[var(--surface-elevated)] p-1 [scrollbar-width:none]"
+        className="m-0 inline-flex w-full min-w-0 items-center gap-1 overflow-x-auto rounded-[var(--radius-control)] border border-[var(--border-hairline)] bg-[var(--surface-track)] p-1 [scrollbar-width:none]"
       >
         {colorOptions.map((opt) => {
           const Icon = opt.icon;
@@ -196,7 +196,7 @@ export function ThemeSwitcher({
               className={cn(
                 'inline-flex min-w-0 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-[calc(var(--radius-control)-3px)] px-2.5 py-1.5 text-xs font-medium transition-[color,background-color,border-color,opacity,box-shadow] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]',
                 active
-                  ? 'bg-[var(--surface-card)] text-[var(--text-primary)] shadow-sm'
+                  ? 'bg-[var(--surface-pill-active)] text-[var(--text-primary)] ring-1 ring-inset ring-[var(--border-hairline)] shadow-sm'
                   : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]',
               )}
             >

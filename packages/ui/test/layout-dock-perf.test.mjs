@@ -43,10 +43,10 @@ test('AppShell supports fullBleed, viewportMode="fill", bottomSlot, and safe-are
   assert.ok(fillHtml.includes('h-dvh'));
   assert.ok(fillHtml.includes('overflow-hidden'));
   assert.ok(fillHtml.includes('overflow-y-auto'));
-  assert.ok(fillHtml.includes('pochita-shell-sticky-header'));
+  assert.ok(fillHtml.includes('gk-shell-sticky-header'));
   assert.ok(!fillHtml.includes('backdrop-blur-md'));
-  assert.ok(fillHtml.includes('data-pochita="app-shell-bottom"'));
-  assert.ok(fillHtml.includes('pochita-shell-bottom'));
+  assert.ok(fillHtml.includes('data-gk="app-shell-bottom"'));
+  assert.ok(fillHtml.includes('gk-shell-bottom'));
   assert.ok(fillHtml.includes('shrink-0'));
   assert.ok(fillHtml.includes('底部停靠'));
 
@@ -99,10 +99,10 @@ test('Tabs wrapping AppShell with BottomNav / TabsList variant="dock" renders ac
     ),
   );
 
-  assert.ok(html.includes('data-pochita="tabs-list"'));
+  assert.ok(html.includes('data-gk="tabs-list"'));
   assert.ok(html.includes('data-variant="dock"'));
-  assert.ok(html.includes('pochita-tabs-dock'));
-  assert.ok(html.includes('pochita-tabs-dock-trigger'));
+  assert.ok(html.includes('gk-tabs-dock'));
+  assert.ok(html.includes('gk-tabs-dock-trigger'));
   assert.ok(html.includes('min-h-[56px]'));
   assert.ok(html.includes('w-[100px]'));
   assert.ok(html.includes('origin-left'));
@@ -158,18 +158,18 @@ function createDockCompositionFixture({ active = 'overview', viewportWidth = 360
       closest(sel) {
         let cur = el;
         while (cur) {
-          if (sel === '[data-pochita="tabs"]' && cur.getAttribute('data-pochita') === 'tabs') {
+          if (sel === '[data-gk="tabs"]' && cur.getAttribute('data-gk') === 'tabs') {
             return cur;
           }
           if (
-            sel === '[data-pochita="app-shell-body"]' &&
-            cur.getAttribute('data-pochita') === 'app-shell-body'
+            sel === '[data-gk="app-shell-body"]' &&
+            cur.getAttribute('data-gk') === 'app-shell-body'
           ) {
             return cur;
           }
           if (
-            sel === '[data-pochita="tabs-content"]' &&
-            cur.getAttribute('data-pochita') === 'tabs-content'
+            sel === '[data-gk="tabs-content"]' &&
+            cur.getAttribute('data-gk') === 'tabs-content'
           ) {
             return cur;
           }
@@ -196,27 +196,27 @@ function createDockCompositionFixture({ active = 'overview', viewportWidth = 360
     return el;
   };
 
-  // <Tabs> -> <AppShell> -> (<header>, <main data-pochita="app-shell-body">, <div data-pochita="app-shell-bottom"> -> <TabsList>)
+  // <Tabs> -> <AppShell> -> (<header>, <main data-gk="app-shell-body">, <div data-gk="app-shell-bottom"> -> <TabsList>)
   const tabsRoot = makeEl({
-    attrs: { 'data-pochita': 'tabs', 'data-swipeable': 'true' },
+    attrs: { 'data-gk': 'tabs', 'data-swipeable': 'true' },
   });
   const shellSection = makeEl({
     tagName: 'SECTION',
-    attrs: { 'data-pochita': 'app-shell' },
+    attrs: { 'data-gk': 'app-shell' },
     parent: tabsRoot,
   });
   const shellHeader = makeEl({ tagName: 'HEADER', parent: shellSection });
   const shellBody = makeEl({
     tagName: 'MAIN',
-    attrs: { 'data-pochita': 'app-shell-body' },
+    attrs: { 'data-gk': 'app-shell-body' },
     parent: shellSection,
   });
   const shellBottom = makeEl({
-    attrs: { 'data-pochita': 'app-shell-bottom' },
+    attrs: { 'data-gk': 'app-shell-bottom' },
     parent: shellSection,
   });
   const dockList = makeEl({
-    attrs: { role: 'tablist', 'data-pochita': 'tabs-list', 'data-variant': 'dock' },
+    attrs: { role: 'tablist', 'data-gk': 'tabs-list', 'data-variant': 'dock' },
     parent: shellBottom,
   });
 
@@ -240,7 +240,7 @@ function createDockCompositionFixture({ active = 'overview', viewportWidth = 360
       val,
       makeEl({
         attrs: {
-          'data-pochita': 'tabs-content',
+          'data-gk': 'tabs-content',
           'data-tab-value': val,
           'data-state': val === active ? 'active' : 'inactive',
         },
@@ -256,18 +256,18 @@ function createDockCompositionFixture({ active = 'overview', viewportWidth = 360
   // Nested AppShell inside a tab panel must NOT hijack resolveSwipeSurface
   const nestedShellBody = makeEl({
     tagName: 'DIV',
-    attrs: { 'data-pochita': 'app-shell-body' },
+    attrs: { 'data-gk': 'app-shell-body' },
     parent: panels.get('overview'),
   });
 
   tabsRoot.querySelectorAll = (sel) => {
-    if (sel === '[data-pochita="app-shell-body"]') return [shellBody, nestedShellBody];
+    if (sel === '[data-gk="app-shell-body"]') return [shellBody, nestedShellBody];
     if (sel === '[role="tab"]') return triggers;
-    if (sel === '[data-pochita="tabs-content"]') return [...panels.values()];
+    if (sel === '[data-gk="tabs-content"]') return [...panels.values()];
     return [];
   };
 
-  const indicatorEl = makeEl({ tagName: 'SPAN', attrs: { 'data-pochita': 'tabs-indicator' } });
+  const indicatorEl = makeEl({ tagName: 'SPAN', attrs: { 'data-gk': 'tabs-indicator' } });
   const appliedRects = [];
   const indicator = {
     snapshotRects() {
@@ -408,37 +408,37 @@ test('P1 performance invariants: native-glass disables redundant blur, zero tran
     path.join(UI_ROOT, 'src/styles/surfaces/native-glass.css'),
     'utf8',
   );
-  assert.ok(nativeGlassCss.includes('.pochita-shell-sticky-header'));
-  assert.ok(nativeGlassCss.includes('.pochita-shell-bottom'));
-  assert.ok(nativeGlassCss.includes('.pochita-toast'));
+  assert.ok(nativeGlassCss.includes('.gk-shell-sticky-header'));
+  assert.ok(nativeGlassCss.includes('.gk-shell-bottom'));
+  assert.ok(nativeGlassCss.includes('.gk-toast'));
   assert.ok(nativeGlassCss.includes('backdrop-filter: none'));
 
   // Toast renders semantic class without Tailwind backdrop-blur-md or hardcoded bottom-5
   const toastSource = fs.readFileSync(path.join(UI_ROOT, 'src/components/Toast.tsx'), 'utf8');
-  assert.ok(toastSource.includes('pochita-toast'));
-  assert.ok(toastSource.includes('pochita-toast-viewport'));
+  assert.ok(toastSource.includes('gk-toast'));
+  assert.ok(toastSource.includes('gk-toast-viewport'));
   assert.ok(!toastSource.includes('bottom-5'));
   assert.ok(!toastSource.includes('backdrop-blur-md'));
   const toastHtml = renderToStaticMarkup(
     createElement(ToastProvider, null, createElement('span', null, 'ok')),
   );
-  assert.ok(toastHtml.includes('data-pochita="toast-viewport"'));
-  assert.ok(toastHtml.includes('pochita-toast-viewport'));
+  assert.ok(toastHtml.includes('data-gk="toast-viewport"'));
+  assert.ok(toastHtml.includes('gk-toast-viewport'));
   assert.ok(!toastHtml.includes('bottom-5'));
 
   // Layout CSS defines automatic toast bottom offset when AppShell bottomSlot is present
   const layoutCss = fs.readFileSync(path.join(UI_ROOT, 'src/styles/layout.css'), 'utf8');
-  assert.ok(layoutCss.includes(':root:has([data-pochita="app-shell-bottom"])'));
-  assert.ok(layoutCss.includes('--pochita-toast-bottom: calc(5.25rem + var(--safe-area-bottom))'));
-  assert.ok(layoutCss.includes('.pochita-toast-viewport'));
-  assert.ok(layoutCss.includes('bottom: var(--pochita-toast-bottom, 1.25rem)'));
+  assert.ok(layoutCss.includes(':root:has([data-gk="app-shell-bottom"])'));
+  assert.ok(layoutCss.includes('--gk-toast-bottom: calc(5.25rem + var(--safe-area-bottom))'));
+  assert.ok(layoutCss.includes('.gk-toast-viewport'));
+  assert.ok(layoutCss.includes('bottom: var(--gk-toast-bottom, 1.25rem)'));
   assert.ok(layoutCss.includes('transition: bottom 150ms ease-out'));
 
-  // AppShell dynamically measures bottomSlot and syncs --pochita-toast-bottom safely
+  // AppShell dynamically measures bottomSlot and syncs --gk-toast-bottom safely
   const appShellSource = fs.readFileSync(path.join(UI_ROOT, 'src/components/AppShell.tsx'), 'utf8');
   assert.ok(appShellSource.includes('ResizeObserver'));
-  assert.ok(appShellSource.includes("rootStyle.setProperty('--pochita-toast-bottom'"));
-  assert.ok(appShellSource.includes("rootStyle.removeProperty('--pochita-toast-bottom')"));
+  assert.ok(appShellSource.includes("rootStyle.setProperty('--gk-toast-bottom'"));
+  assert.ok(appShellSource.includes("rootStyle.removeProperty('--gk-toast-bottom')"));
   assert.ok(appShellSource.includes("if (!bottomSlot || typeof document === 'undefined') return;"));
 
   // Zero transition-all across all UI components

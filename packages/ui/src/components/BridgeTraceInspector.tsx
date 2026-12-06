@@ -88,9 +88,9 @@ export function BridgeTraceInspector({
 
   return (
     <div
-      data-pochita="bridge-trace-inspector"
+      data-gk="bridge-trace-inspector"
       data-testid={dataTestId}
-      className={cn('pochita-card overflow-hidden p-0', className)}
+      className={cn('gk-card overflow-hidden p-0', className)}
     >
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-hairline)] px-3.5 py-2">
         <div className="flex flex-wrap items-center gap-1.5">
@@ -183,10 +183,7 @@ export function BridgeTraceInspector({
       </div>
 
       <div
-        className={cn(
-          'pochita-scroller divide-y divide-[var(--border-hairline)]',
-          maxHeightClassName,
-        )}
+        className={cn('gk-scroller divide-y divide-[var(--border-hairline)]', maxHeightClassName)}
       >
         {filtered.length === 0 ? (
           <div className="px-3.5 py-4 text-center text-xs text-[var(--text-secondary)]">

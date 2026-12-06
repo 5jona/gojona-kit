@@ -39,21 +39,21 @@ import {
 
 test('isValidThemeId and THEME_REGISTRY definitions', () => {
   // Theme identifier validation
-  assert.equal(isValidThemeId('coloros-glass'), true);
+  assert.equal(isValidThemeId('frosted-glass'), true);
   assert.equal(isValidThemeId('modern-saas-dark'), true);
   assert.equal(isValidThemeId('non-existent-theme'), false);
   assert.equal(isValidThemeId(null), false);
   assert.equal(isValidThemeId(''), false);
 
-  // 'coloros-glass' registration metadata
-  const colorosGlass = THEME_REGISTRY['coloros-glass'];
-  assert.ok(colorosGlass);
-  assert.equal(colorosGlass.id, 'coloros-glass');
-  assert.equal(colorosGlass.name, 'ColorOS Glass');
-  assert.equal(colorosGlass.wantsNativeBlur, true);
-  assert.equal(colorosGlass.defaultCornerRadiusPx, 24);
-  assert.ok(Array.isArray(colorosGlass.previewSwatches));
-  assert.equal(colorosGlass.previewSwatches.length, 3);
+  // 'frosted-glass' registration metadata
+  const frostedGlass = THEME_REGISTRY['frosted-glass'];
+  assert.ok(frostedGlass);
+  assert.equal(frostedGlass.id, 'frosted-glass');
+  assert.equal(frostedGlass.name, 'Frosted Glass');
+  assert.equal(frostedGlass.wantsNativeBlur, true);
+  assert.equal(frostedGlass.defaultCornerRadiusPx, 24);
+  assert.ok(Array.isArray(frostedGlass.previewSwatches));
+  assert.equal(frostedGlass.previewSwatches.length, 3);
 
   // 'modern-saas-dark' registration metadata
   const modernSaas = THEME_REGISTRY['modern-saas-dark'];
@@ -153,7 +153,7 @@ test('THEME_BOOTSTRAP_SCRIPT contains STORAGE_KEY_THEME and STORAGE_KEY_SCHEME',
     THEME_BOOTSTRAP_SCRIPT.includes(STORAGE_KEY_SCHEME),
     `Bootstrap script must contain ${STORAGE_KEY_SCHEME}`,
   );
-  assert.ok(THEME_BOOTSTRAP_SCRIPT.includes('coloros-glass'));
+  assert.ok(THEME_BOOTSTRAP_SCRIPT.includes('frosted-glass'));
   assert.ok(THEME_BOOTSTRAP_SCRIPT.includes('modern-saas-dark'));
 });
 
@@ -165,7 +165,7 @@ test('cn merges Tailwind classes cleanly', () => {
 
 test('buildThemeSyncKey produces distinct keys for any field change and identical keys for equal payloads', () => {
   const basePayload = {
-    themeId: 'coloros-glass',
+    themeId: 'frosted-glass',
     colorScheme: 'dark',
     wantsNativeBlur: true,
     cornerRadiusPx: 24,
@@ -200,7 +200,7 @@ test('readThemeToken prioritizes inline dynamic CSS variable overrides over stat
       '--accent': 'oklch(0.68 0.19 145)',
     };
     const mockRoot = {
-      dataset: { theme: 'coloros-glass', surface: 'native-glass', colorScheme: 'dark' },
+      dataset: { theme: 'frosted-glass', surface: 'native-glass', colorScheme: 'dark' },
       style: {
         getPropertyValue: (prop) => inlineMap[prop] || '',
       },
@@ -223,7 +223,7 @@ test('readThemeToken prioritizes inline dynamic CSS variable overrides over stat
 
     // inspectThemeTokens captures both resolved tokens and inlineOverrides
     const snapshot = inspectThemeTokens(mockRoot);
-    assert.equal(snapshot.themeId, 'coloros-glass');
+    assert.equal(snapshot.themeId, 'frosted-glass');
     assert.equal(snapshot.surface, 'native-glass');
     assert.equal(snapshot.colorScheme, 'dark');
     assert.equal(snapshot.tokens['--accent']?.resolved, 'oklch(0.68 0.19 145)');
@@ -264,7 +264,7 @@ test('ErrorBoundary renders children normally and renders glass error card on er
   };
 
   const errorHtml = renderToStaticMarkup(instance.render());
-  assert.ok(errorHtml.includes('data-pochita="error-boundary"'));
+  assert.ok(errorHtml.includes('data-gk="error-boundary"'));
   assert.ok(errorHtml.includes('data-testid="diag-eb"'));
   assert.ok(errorHtml.includes('面板渲染失败'));
   assert.ok(errorHtml.includes('Canvas init failed'));
@@ -279,7 +279,7 @@ test('ErrorBoundary renders children normally and renders glass error card on er
   assert.equal(instance.state.error, null);
 });
 
-test('UI components emit consistent data-pochita and semantic automation attributes', () => {
+test('UI components emit consistent data-gk and semantic automation attributes', () => {
   const html = renderToStaticMarkup(
     createElement(MetricTile, {
       label: '帧率',
@@ -288,7 +288,7 @@ test('UI components emit consistent data-pochita and semantic automation attribu
       'data-testid': 'fps-tile',
     }),
   );
-  assert.ok(html.includes('data-pochita="metric-tile"'));
+  assert.ok(html.includes('data-gk="metric-tile"'));
   assert.ok(html.includes('data-metric-label="帧率"'));
   assert.ok(html.includes('data-metric-value="120"'));
   assert.ok(html.includes('data-testid="fps-tile"'));
@@ -309,7 +309,7 @@ test('Phase 2B HA and Proxy UI components render semantic attributes and accessi
       'data-testid': 'proxy-mode',
     }),
   );
-  assert.ok(segHtml.includes('data-pochita="segmented-control"'));
+  assert.ok(segHtml.includes('data-gk="segmented-control"'));
   assert.ok(segHtml.includes('<fieldset'));
   assert.ok(segHtml.includes('aria-pressed="true"'));
   assert.ok(segHtml.includes('data-testid="proxy-mode"'));
@@ -324,7 +324,7 @@ test('Phase 2B HA and Proxy UI components render semantic attributes and accessi
       'data-testid': 'light-tile',
     }),
   );
-  assert.ok(tileHtml.includes('data-pochita="control-tile"'));
+  assert.ok(tileHtml.includes('data-gk="control-tile"'));
   assert.ok(tileHtml.includes('data-state="active"'));
   assert.ok(tileHtml.includes('data-tone="warning"'));
   assert.ok(tileHtml.includes('aria-pressed="true"'));
@@ -339,7 +339,7 @@ test('Phase 2B HA and Proxy UI components render semantic attributes and accessi
       'data-testid': 'quota-bar',
     }),
   );
-  assert.ok(barHtml.includes('data-pochita="progress-bar"'));
+  assert.ok(barHtml.includes('data-gk="progress-bar"'));
   assert.ok(barHtml.includes('role="progressbar"'));
   assert.ok(barHtml.includes('aria-valuenow="100"'));
   assert.ok(barHtml.includes('100%'));
@@ -357,7 +357,7 @@ test('Phase 2B HA and Proxy UI components render semantic attributes and accessi
       'data-testid': 'speed-spark',
     }),
   );
-  assert.ok(sparkHtml.includes('data-pochita="sparkline"'));
+  assert.ok(sparkHtml.includes('data-gk="sparkline"'));
   assert.ok(sparkHtml.includes('role="img"'));
   assert.ok(sparkHtml.includes('var(--accent)'));
   assert.ok(sparkHtml.includes('<path'));
@@ -370,7 +370,7 @@ test('Phase 2B HA and Proxy UI components render semantic attributes and accessi
       'data-testid': 'conn-banner',
     }),
   );
-  assert.ok(bannerHtml.includes('data-pochita="status-banner"'));
+  assert.ok(bannerHtml.includes('data-gk="status-banner"'));
   assert.ok(bannerHtml.includes('role="alert"'));
   assert.ok(bannerHtml.includes('后端未连接'));
 
@@ -381,7 +381,7 @@ test('Phase 2B HA and Proxy UI components render semantic attributes and accessi
       'data-testid': 'empty-rooms',
     }),
   );
-  assert.ok(emptyHtml.includes('data-pochita="empty-state"'));
+  assert.ok(emptyHtml.includes('data-gk="empty-state"'));
   assert.ok(emptyHtml.includes('暂无设备'));
 
   const chipsHtml = renderToStaticMarkup(
@@ -396,7 +396,7 @@ test('Phase 2B HA and Proxy UI components render semantic attributes and accessi
       'data-testid': 'room-chips',
     }),
   );
-  assert.ok(chipsHtml.includes('data-pochita="filter-chips"'));
+  assert.ok(chipsHtml.includes('data-gk="filter-chips"'));
   assert.ok(chipsHtml.includes('data-selection-mode="multiple"'));
   assert.ok(chipsHtml.includes('aria-pressed="true"'));
 });
@@ -532,14 +532,14 @@ test('Tabs, Toast, SegmentedControl, and ThemeSwitcher include narrow-screen ove
   const toastProviderHtml = renderToStaticMarkup(
     createElement(ToastProvider, null, createElement('div', null, '内容')),
   );
-  assert.ok(toastProviderHtml.includes('data-pochita="toast-viewport"'));
+  assert.ok(toastProviderHtml.includes('data-gk="toast-viewport"'));
 });
 
 test('theme CSS files wrap :root tokens in @layer base so native-glass overrides cascade properly', () => {
   const stylesRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../src/styles');
   for (const rel of [
     'base.css',
-    'themes/coloros-glass.css',
+    'themes/frosted-glass.css',
     'themes/modern-saas-dark.css',
     'surfaces/native-glass.css',
   ]) {
@@ -551,4 +551,29 @@ test('theme CSS files wrap :root tokens in @layer base so native-glass overrides
       assert.ok(layerIdx < rootIdx, `${rel} :root rule must appear inside @layer base`);
     }
   }
+});
+
+test('R2 glass contrast, surface-track/pill-active isolation, and narrow MetricTile stacking invariants hold', () => {
+  assert.equal(SEMANTIC_THEME_TOKENS.includes('--surface-track'), false);
+  assert.equal(SEMANTIC_THEME_TOKENS.includes('--surface-pill-active'), false);
+
+  const stylesRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../src/styles');
+  const frostedCss = fs.readFileSync(path.join(stylesRoot, 'themes/frosted-glass.css'), 'utf8');
+  const modernCss = fs.readFileSync(path.join(stylesRoot, 'themes/modern-saas-dark.css'), 'utf8');
+  const nativeGlassCss = fs.readFileSync(
+    path.join(stylesRoot, 'surfaces/native-glass.css'),
+    'utf8',
+  );
+  const baseCss = fs.readFileSync(path.join(stylesRoot, 'base.css'), 'utf8');
+
+  assert.ok(frostedCss.includes('--success-light: #046c4e;'));
+  assert.ok(frostedCss.includes('--warning-light: #b45309;'));
+  for (const css of [frostedCss, modernCss, nativeGlassCss]) {
+    assert.ok(css.includes('--surface-track'));
+    assert.ok(css.includes('--surface-pill-active'));
+  }
+  assert.ok(nativeGlassCss.includes('--badge-tint-base'));
+  assert.ok(baseCss.includes('@container gk-shell (max-width: 320px)'));
+  assert.ok(baseCss.includes('@media (max-width: 320px)'));
+  assert.ok(baseCss.includes('[data-gk="metric-tile"]'));
 });

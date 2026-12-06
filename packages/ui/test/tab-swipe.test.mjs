@@ -200,7 +200,7 @@ test('Tabs renders swipeable markup by default and supports swipeable={false}', 
       createElement(TabsContent, { value: 'logs' }, '日志面板'),
     ),
   );
-  assert.ok(defaultHtml.includes('data-pochita="tabs"'));
+  assert.ok(defaultHtml.includes('data-gk="tabs"'));
   assert.ok(defaultHtml.includes('data-swipeable="true"'));
   assert.ok(defaultHtml.includes('data-tab-value="overview"'));
   assert.ok(defaultHtml.includes('touch-pan-y'));
@@ -317,7 +317,7 @@ test('blurStrandedTabTrigger only blurs focused [role="tab"] triggers belonging 
 
   const makeTab = (ownerRoot) => ({
     getAttribute: (k) => (k === 'role' ? 'tab' : null),
-    closest: (sel) => (sel === '[data-pochita="tabs"]' ? ownerRoot : null),
+    closest: (sel) => (sel === '[data-gk="tabs"]' ? ownerRoot : null),
     blur: () => {
       blurred += 1;
     },
@@ -353,7 +353,7 @@ test('Slider marks its root with data-swipe-ignore so slider drags never fight t
       onValueChange: () => {},
     }),
   );
-  assert.ok(sliderHtml.includes('data-pochita="slider"'));
+  assert.ok(sliderHtml.includes('data-gk="slider"'));
   assert.ok(sliderHtml.includes('data-swipe-ignore=""'));
 
   const tabsRoot = { tagName: 'DIV' };
@@ -372,26 +372,26 @@ test('resolveSwipeSurface and isSwipeTargetOwnedByTabs delegate blank-space swip
     tagName: 'MAIN',
     tabsList: [],
     querySelectorAll(sel) {
-      return sel === '[data-pochita="tabs"][data-swipeable="true"]' ? this.tabsList : [];
+      return sel === '[data-gk="tabs"][data-swipeable="true"]' ? this.tabsList : [];
     },
   };
   const outerTabs = {
     tagName: 'DIV',
     parentElement: { closest: () => null },
     closest(sel) {
-      if (sel === '[data-pochita="app-shell-body"]') return shellBody;
-      if (sel === '[data-pochita="tabs"]') return outerTabs;
+      if (sel === '[data-gk="app-shell-body"]') return shellBody;
+      if (sel === '[data-gk="tabs"]') return outerTabs;
       return null;
     },
   };
   const innerTabs = {
     tagName: 'DIV',
     parentElement: {
-      closest: (sel) => (sel === '[data-pochita="tabs"]' ? outerTabs : null),
+      closest: (sel) => (sel === '[data-gk="tabs"]' ? outerTabs : null),
     },
     closest(sel) {
-      if (sel === '[data-pochita="app-shell-body"]') return shellBody;
-      if (sel === '[data-pochita="tabs"]') return innerTabs;
+      if (sel === '[data-gk="app-shell-body"]') return shellBody;
+      if (sel === '[data-gk="tabs"]') return innerTabs;
       return null;
     },
   };
@@ -412,7 +412,7 @@ test('resolveSwipeSurface and isSwipeTargetOwnedByTabs delegate blank-space swip
   // Touch inside nested innerTabs -> owned ONLY by innerTabs, never by outerTabs
   const innerCardTarget = {
     tagName: 'DIV',
-    closest: (sel) => (sel === '[data-pochita="tabs"]' ? innerTabs : null),
+    closest: (sel) => (sel === '[data-gk="tabs"]' ? innerTabs : null),
   };
   assert.equal(isSwipeTargetOwnedByTabs(innerCardTarget, innerTabs, innerTabs), true);
   assert.equal(isSwipeTargetOwnedByTabs(innerCardTarget, outerTabs, shellBody), false);

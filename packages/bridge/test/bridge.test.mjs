@@ -63,7 +63,7 @@ test('detectRuntime resolves mock by default and respects allowUrlOverride const
 });
 
 test('MockTransport handles built-in ping, custom RPC handlers, fs storage, and event subscriptions', async () => {
-  let state = { themeId: 'coloros-glass', blurRadiusPx: 160 };
+  let state = { themeId: 'frosted-glass', blurRadiusPx: 160 };
   const transport = new MockTransport({
     initialFiles: { '/etc/seed.json': '{"seeded":true}' },
     handlers: {
@@ -82,7 +82,7 @@ test('MockTransport handles built-in ping, custom RPC handlers, fs storage, and 
 
   // custom handlers
   const initial = await transport.invoke('state.get');
-  assert.equal(initial.themeId, 'coloros-glass');
+  assert.equal(initial.themeId, 'frosted-glass');
 
   const patched = await transport.invoke('state.patch', {
     themeId: 'modern-saas-dark',
@@ -317,7 +317,7 @@ test('createThemeSyncDeduplicator deduplicates consecutive identical payloads, r
   });
 
   const payloadA = {
-    themeId: 'coloros-glass',
+    themeId: 'frosted-glass',
     colorScheme: 'dark',
     wantsNativeBlur: true,
     cornerRadiusPx: 24,
@@ -363,7 +363,7 @@ test('createThemeSyncDeduplicator deduplicates consecutive identical payloads, r
   );
 
   strippedDeduplicator.sync({
-    themeId: 'coloros-glass',
+    themeId: 'frosted-glass',
     colorScheme: 'light',
     wantsNativeBlur: true,
     cornerRadiusPx: 24,
@@ -371,7 +371,7 @@ test('createThemeSyncDeduplicator deduplicates consecutive identical payloads, r
 
   assert.equal(sentStripped.length, 1);
   assert.deepEqual(sentStripped[0], {
-    themeId: 'coloros-glass',
+    themeId: 'frosted-glass',
     colorScheme: 'light',
   });
   assert.equal(Object.hasOwn(sentStripped[0], 'wantsNativeBlur'), false);
@@ -379,7 +379,7 @@ test('createThemeSyncDeduplicator deduplicates consecutive identical payloads, r
 
   // Changing only appearance hints does not emit since hints are stripped
   strippedDeduplicator.sync({
-    themeId: 'coloros-glass',
+    themeId: 'frosted-glass',
     colorScheme: 'light',
     wantsNativeBlur: false,
     cornerRadiusPx: 0,
@@ -388,14 +388,14 @@ test('createThemeSyncDeduplicator deduplicates consecutive identical payloads, r
 
   // Changing colorScheme emits new stripped payload
   strippedDeduplicator.sync({
-    themeId: 'coloros-glass',
+    themeId: 'frosted-glass',
     colorScheme: 'dark',
     wantsNativeBlur: false,
     cornerRadiusPx: 0,
   });
   assert.equal(sentStripped.length, 2);
   assert.deepEqual(sentStripped[1], {
-    themeId: 'coloros-glass',
+    themeId: 'frosted-glass',
     colorScheme: 'dark',
   });
 });

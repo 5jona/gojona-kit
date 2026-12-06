@@ -51,7 +51,7 @@ export function StatusBanner({
   return (
     <div
       role={role}
-      data-pochita="status-banner"
+      data-gk="status-banner"
       data-tone={tone}
       data-testid={dataTestId}
       className={cn(

@@ -44,12 +44,12 @@ export function SegmentedControl<T extends string = string>({
     <fieldset
       aria-label={ariaLabelledBy ? undefined : (ariaLabel ?? '模式切换')}
       aria-labelledby={ariaLabelledBy}
-      data-pochita="segmented-control"
+      data-gk="segmented-control"
       data-size={size}
       data-value={value}
       data-testid={dataTestId}
       className={cn(
-        'm-0 inline-flex min-w-0 max-w-full items-center gap-1 overflow-x-auto rounded-[var(--radius-pill)] border border-[var(--border-hairline)] bg-[var(--surface-elevated)] p-1 [scrollbar-width:none]',
+        'm-0 inline-flex min-w-0 max-w-full items-center gap-1 overflow-x-auto rounded-[var(--radius-pill)] border border-[var(--border-hairline)] bg-[var(--surface-track)] p-1 [scrollbar-width:none]',
         fullWidth && 'flex w-full',
         className,
       )}
@@ -71,7 +71,7 @@ export function SegmentedControl<T extends string = string>({
               }
             }}
             className={cn(
-              'inline-flex cursor-pointer select-none items-center justify-center gap-1.5 whitespace-nowrap rounded-[var(--radius-pill)] font-medium transition-[color,background-color,border-color,opacity,box-shadow] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] disabled:pointer-events-none disabled:opacity-45',
+              'inline-flex cursor-pointer select-none items-center justify-center gap-1.5 whitespace-nowrap rounded-[var(--radius-pill)] font-medium transition-[color,background-color,border-color,opacity,box-shadow] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] disabled:pointer-events-none disabled:opacity-65 disabled:saturate-50',
               size === 'sm' ? 'px-2.5 py-1 text-[11px]' : 'px-3.5 py-1.5 text-xs',
               fullWidth && 'min-w-0 flex-1',
               active

@@ -50,15 +50,15 @@ export function discoverTabsAndPanels(root: HTMLDivElement | null): {
   let active = '';
   if (!root) return { tabs, active, panels };
   for (const el of root.querySelectorAll<HTMLElement>('[role="tab"]')) {
-    if (el.closest('[data-pochita="tabs"]') !== root) continue;
+    if (el.closest('[data-gk="tabs"]') !== root) continue;
     const val = attr(el, 'data-tab-value') ?? attr(el, 'data-value') ?? attr(el, 'value');
     if (!val) continue;
     if (attr(el, 'data-state') === 'active' || attr(el, 'aria-selected') === 'true') active = val;
     const off = el.hasAttribute('disabled') || el.hasAttribute('data-disabled');
     if (!off && attr(el, 'aria-disabled') !== 'true' && !tabs.includes(val)) tabs.push(val);
   }
-  for (const panel of root.querySelectorAll<HTMLElement>('[data-pochita="tabs-content"]')) {
-    if (panel.closest('[data-pochita="tabs"]') !== root) continue;
+  for (const panel of root.querySelectorAll<HTMLElement>('[data-gk="tabs-content"]')) {
+    if (panel.closest('[data-gk="tabs"]') !== root) continue;
     const val = attr(panel, 'data-tab-value');
     if (val) panels.set(val, panel);
   }

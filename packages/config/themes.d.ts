@@ -1,7 +1,7 @@
 /**
  * Supported theme identifiers across the design system.
  */
-export type ThemeId = 'coloros-glass' | 'modern-saas-dark';
+export type ThemeId = 'frosted-glass' | 'modern-saas-dark';
 
 /**
  * Surface backdrop mode for standalone browser views or native frosted-glass overlays.
@@ -21,12 +21,12 @@ export declare const DEFAULT_THEME_ID: ThemeId;
 /**
  * `localStorage` key storing the active theme identifier.
  */
-export declare const STORAGE_KEY_THEME: 'pochita:theme';
+export declare const STORAGE_KEY_THEME: 'gojona:theme';
 
 /**
  * `localStorage` key storing the active color mode (`light` | `dark` | `system`).
  */
-export declare const STORAGE_KEY_SCHEME: 'pochita:color-scheme';
+export declare const STORAGE_KEY_SCHEME: 'gojona:color-scheme';
 
 /**
  * Union of canonical semantic CSS custom property names shared across all themes.

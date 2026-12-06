@@ -13,9 +13,9 @@ export type SwitchProps = ComponentPropsWithoutRef<typeof SwitchPrimitive.Root>;
 export function Switch({ className, ...props }: SwitchProps) {
   return (
     <SwitchPrimitive.Root
-      data-pochita="switch"
+      data-gk="switch"
       className={cn(
-        'peer inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-[var(--radius-pill)] border border-[var(--border-hairline)] bg-[var(--surface-elevated)] p-0.5 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-45 data-[state=checked]:border-transparent data-[state=checked]:bg-[var(--accent)]',
+        'peer inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-[var(--radius-pill)] border border-[var(--border-hairline)] bg-[var(--surface-elevated)] p-0.5 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-65 disabled:saturate-50 data-[state=checked]:border-transparent data-[state=checked]:bg-[var(--accent)]',
         className,
       )}
       {...props}

@@ -68,7 +68,7 @@ export function ExtensionsTab({ onLog }: ExtensionsTabProps) {
   };
 
   return (
-    <div className="pochita-adaptive-grid">
+    <div className="gk-adaptive-grid">
       <Card>
         <CardHeader>
           <div>

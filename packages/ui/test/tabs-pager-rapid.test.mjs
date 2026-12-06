@@ -25,7 +25,7 @@ function createEl({
     hasAttribute: (k) => attrMap.has(k),
     setAttribute: (k, v) => attrMap.set(k, String(v)),
     removeAttribute: (k) => attrMap.delete(k),
-    closest: (sel) => (sel === '[data-pochita="tabs"]' ? (ownerRoot ?? el) : null),
+    closest: (sel) => (sel === '[data-gk="tabs"]' ? (ownerRoot ?? el) : null),
     addEventListener(type, fn) {
       const set = listeners.get(type) ?? new Set();
       set.add(fn);
@@ -45,7 +45,7 @@ function createEl({
 
 function createAsyncTabsFixture(initial = 'overview', viewportWidth = 360) {
   const tabs = ['overview', 'rules', 'logs'];
-  const root = createEl({ attrs: { 'data-pochita': 'tabs' }, offsetWidth: viewportWidth });
+  const root = createEl({ attrs: { 'data-gk': 'tabs' }, offsetWidth: viewportWidth });
   const triggers = tabs.map((val, idx) =>
     createEl({
       attrs: {
@@ -64,7 +64,7 @@ function createAsyncTabsFixture(initial = 'overview', viewportWidth = 360) {
       val,
       createEl({
         attrs: {
-          'data-pochita': 'tabs-content',
+          'data-gk': 'tabs-content',
           'data-tab-value': val,
           'data-state': val === initial ? 'active' : 'inactive',
         },
@@ -78,7 +78,7 @@ function createAsyncTabsFixture(initial = 'overview', viewportWidth = 360) {
   );
   root.querySelectorAll = (selector) => {
     if (selector === '[role="tab"]') return triggers;
-    if (selector === '[data-pochita="tabs-content"]') return [...panels.values()];
+    if (selector === '[data-gk="tabs-content"]') return [...panels.values()];
     return [];
   };
 

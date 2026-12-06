@@ -7,7 +7,7 @@ Package-specific export, CSS, transport, and test conventions live in `packages/
 - `@gojona/ui`: Generic design system components, theme tokens, and glass surfaces. Zero downstream host business logic.
 - `@gojona/bridge`: Generic runtime transport (`HostTransport`, KernelSU bridge, browser mock transport).
 - `@gojona/sideveil-sdk`: SideVeil-specific React provider, manifest helpers, container/presentation/haptics/telemetry/HUD hooks.
-- `@gojona/config`: Shared Vite (`createPochitaViteConfig`) and Biome presets.
+- `@gojona/config`: Shared Vite (`createViteConfig`) and Biome presets.
 
 ## Non-Negotiable Invariants
 

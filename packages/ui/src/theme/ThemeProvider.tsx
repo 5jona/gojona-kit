@@ -105,7 +105,7 @@ export interface ThemeProviderProps {
  * `<meta name="color-scheme">`, `localStorage` persistence, and host container synchronization.
  */
 export function ThemeProvider({
-  defaultTheme = 'coloros-glass',
+  defaultTheme = 'frosted-glass',
   defaultColorMode = 'system',
   defaultSurfaceMode = 'standalone',
   surfaceMode: controlledSurfaceMode,

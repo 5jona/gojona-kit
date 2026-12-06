@@ -3,12 +3,12 @@ import type { ButtonHTMLAttributes } from 'react';
 import { cn } from '../lib/cn.ts';
 
 const buttonVariants = cva(
-  'inline-flex items-center justify-center gap-1.5 font-medium transition-[color,background-color,border-color,transform,opacity,filter] duration-150 select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] disabled:pointer-events-none disabled:opacity-45 cursor-pointer active:scale-[0.98]',
+  'inline-flex items-center justify-center gap-1.5 font-medium transition-[color,background-color,border-color,transform,opacity,filter] duration-150 select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] disabled:pointer-events-none disabled:opacity-65 cursor-pointer active:scale-[0.98]',
   {
     variants: {
       variant: {
         primary:
-          'bg-[var(--accent)] text-[var(--accent-fg)] shadow-sm hover:brightness-110 rounded-[var(--radius-control)]',
+          'bg-[var(--accent)] text-[var(--accent-fg)] shadow-sm hover:brightness-110 disabled:bg-[var(--surface-elevated)] disabled:text-[var(--text-secondary)] disabled:border disabled:border-[var(--border-hairline)] disabled:shadow-none rounded-[var(--radius-control)]',
         secondary:
           'bg-[var(--surface-elevated)] text-[var(--text-primary)] border border-[var(--border-hairline)] hover:brightness-105 rounded-[var(--radius-control)]',
         ghost:
@@ -45,7 +45,7 @@ export function Button({ className, variant, size, type = 'button', ...props }: 
   return (
     <button
       type={type}
-      data-pochita="button"
+      data-gk="button"
       data-variant={variant ?? 'secondary'}
       className={cn(buttonVariants({ variant, size }), className)}
       {...props}

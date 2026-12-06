@@ -17,6 +17,18 @@
     --surface-card-dark: rgba(255, 255, 255, 0.085);
     --surface-elevated-light: rgba(255, 255, 255, 0.44);
     --surface-elevated-dark: rgba(255, 255, 255, 0.14);
+    --surface-track-light: rgba(15, 21, 34, 0.09);
+    --surface-track-dark: rgba(255, 255, 255, 0.08);
+    --surface-track: light-dark(var(--surface-track-light), var(--surface-track-dark));
+    --surface-pill-active-light: rgba(255, 255, 255, 0.78);
+    --surface-pill-active-dark: rgba(255, 255, 255, 0.22);
+    --surface-pill-active: light-dark(
+      var(--surface-pill-active-light),
+      var(--surface-pill-active-dark)
+    );
+    --badge-tint-base-light: rgba(255, 255, 255, 0.58);
+    --badge-tint-base-dark: transparent;
+    --badge-tint-base: light-dark(var(--badge-tint-base-light), var(--badge-tint-base-dark));
 
     --text-primary-light: #0f1522;
     --text-primary-dark: #f6f8fc;
@@ -50,7 +62,7 @@
 }
 
 @layer components {
-  :root[data-surface="native-glass"] .pochita-shell-backdrop {
+  :root[data-surface="native-glass"] .gk-shell-backdrop {
     background-color: transparent;
     border: none;
     border-radius: 0;
@@ -59,26 +71,26 @@
     -webkit-backdrop-filter: none;
   }
 
-  :root[data-surface="native-glass"] .pochita-card {
+  :root[data-surface="native-glass"] .gk-card {
     border-color: transparent;
   }
 
-  :root[data-surface="native-glass"][data-theme="modern-saas-dark"] .pochita-card {
+  :root[data-surface="native-glass"][data-theme="modern-saas-dark"] .gk-card {
     border-color: var(--border-hairline);
   }
 
-  :root[data-surface="native-glass"] .pochita-setting-row {
+  :root[data-surface="native-glass"] .gk-setting-row {
     border-color: transparent;
   }
 
-  :root[data-surface="native-glass"] .pochita-shell-sticky-header,
-  :root[data-surface="native-glass"] .pochita-shell-bottom,
-  :root[data-surface="native-glass"] .pochita-toast {
+  :root[data-surface="native-glass"] .gk-shell-sticky-header,
+  :root[data-surface="native-glass"] .gk-shell-bottom,
+  :root[data-surface="native-glass"] .gk-toast {
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
   }
 
-  :root[data-surface="native-glass"] .pochita-shell-bottom {
+  :root[data-surface="native-glass"] .gk-shell-bottom {
     background-color: transparent;
   }
 }

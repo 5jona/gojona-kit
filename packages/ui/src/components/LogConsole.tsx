@@ -134,9 +134,9 @@ export function LogConsole({
 
   return (
     <div
-      data-pochita="log-console"
+      data-gk="log-console"
       data-testid={dataTestId}
-      className={cn('pochita-card overflow-hidden p-0', className)}
+      className={cn('gk-card overflow-hidden p-0', className)}
     >
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-hairline)] px-3.5 py-2">
         <span className="text-xs font-medium text-[var(--text-secondary)]">
@@ -256,7 +256,7 @@ export function LogConsole({
         ref={scrollerRef}
         onScroll={handleScroll}
         className={cn(
-          'pochita-scroller flex flex-col gap-1 px-3.5 py-2.5 font-mono text-[11px] leading-relaxed',
+          'gk-scroller flex flex-col gap-1 px-3.5 py-2.5 font-mono text-[11px] leading-relaxed',
           maxHeightClassName,
         )}
       >

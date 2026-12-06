@@ -26,10 +26,10 @@ export function EmptyState({
 }: EmptyStateProps) {
   return (
     <div
-      data-pochita="empty-state"
+      data-gk="empty-state"
       data-testid={dataTestId}
       className={cn(
-        'pochita-card flex flex-col items-center justify-center gap-2.5 px-5 py-7 text-center',
+        'gk-card flex flex-col items-center justify-center gap-2.5 px-5 py-7 text-center',
         className,
       )}
     >

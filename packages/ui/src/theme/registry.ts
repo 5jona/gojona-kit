@@ -7,9 +7,9 @@ const VALID_THEME_ID_SET: ReadonlySet<string> = new Set(THEME_IDS);
  * Canonical registry mapping each supported `ThemeId` to its visual metadata and native container hints.
  */
 export const THEME_REGISTRY: Record<ThemeId, ThemeDefinition> = {
-  'coloros-glass': {
-    id: 'coloros-glass',
-    name: 'ColorOS Glass',
+  'frosted-glass': {
+    id: 'frosted-glass',
+    name: 'Frosted Glass',
     tagline: '通透磨砂质感 · 连续大圆角与光感层级',
     wantsNativeBlur: true,
     defaultCornerRadiusPx: 24,

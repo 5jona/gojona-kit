@@ -10,13 +10,13 @@ const badgeVariants = cva(
         neutral:
           'bg-[var(--surface-elevated)] text-[var(--text-secondary)] border-[var(--border-hairline)]',
         accent:
-          'bg-[var(--accent-soft)] text-[var(--accent)] border-[color-mix(in_oklab,var(--accent)_30%,transparent)]',
+          'bg-[color-mix(in_oklab,var(--accent)_14%,var(--badge-tint-base,transparent))] text-[var(--accent)] border-[color-mix(in_oklab,var(--accent)_30%,transparent)]',
         success:
-          'bg-[color-mix(in_oklab,var(--success)_14%,transparent)] text-[var(--success)] border-[color-mix(in_oklab,var(--success)_30%,transparent)]',
+          'bg-[color-mix(in_oklab,var(--success)_16%,var(--badge-tint-base,transparent))] text-[var(--success)] border-[color-mix(in_oklab,var(--success)_30%,transparent)]',
         warning:
-          'bg-[color-mix(in_oklab,var(--warning)_14%,transparent)] text-[var(--warning)] border-[color-mix(in_oklab,var(--warning)_30%,transparent)]',
+          'bg-[color-mix(in_oklab,var(--warning)_16%,var(--badge-tint-base,transparent))] text-[var(--warning)] border-[color-mix(in_oklab,var(--warning)_30%,transparent)]',
         danger:
-          'bg-[color-mix(in_oklab,var(--danger)_14%,transparent)] text-[var(--danger)] border-[color-mix(in_oklab,var(--danger)_30%,transparent)]',
+          'bg-[color-mix(in_oklab,var(--danger)_16%,var(--badge-tint-base,transparent))] text-[var(--danger)] border-[color-mix(in_oklab,var(--danger)_30%,transparent)]',
       },
     },
     defaultVariants: {
@@ -48,7 +48,7 @@ export function Badge({
 }: BadgeProps) {
   return (
     <span
-      data-pochita="badge"
+      data-gk="badge"
       data-variant={variant ?? 'neutral'}
       className={cn(badgeVariants({ variant }), className)}
       {...props}

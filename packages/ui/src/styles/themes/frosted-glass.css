@@ -1,7 +1,7 @@
-/* ColorOS Glass theme: frosted translucent surfaces with continuous large radii */
+/* Frosted Glass theme: frosted translucent surfaces with continuous large radii */
 @layer base {
   :root,
-  :root[data-theme="coloros-glass"] {
+  :root[data-theme="frosted-glass"] {
     --radius-panel: 24px;
     --radius-card: 20px;
     --radius-control: 14px;
@@ -16,6 +16,10 @@
     --surface-card-dark: rgba(34, 38, 48, 0.68);
     --surface-elevated-light: rgba(235, 241, 250, 0.84);
     --surface-elevated-dark: rgba(46, 52, 66, 0.72);
+    --surface-track-light: rgba(18, 24, 38, 0.06);
+    --surface-track-dark: rgba(255, 255, 255, 0.08);
+    --surface-pill-active-light: rgba(255, 255, 255, 0.92);
+    --surface-pill-active-dark: rgba(255, 255, 255, 0.16);
 
     --text-primary-light: #121826;
     --text-primary-dark: #f4f7fb;
@@ -34,9 +38,9 @@
     --accent-fg-light: #ffffff;
     --accent-fg-dark: #ffffff;
 
-    --success-light: #059669;
+    --success-light: #046c4e;
     --success-dark: #34d399;
-    --warning-light: #d97706;
+    --warning-light: #b45309;
     --warning-dark: #fbbf24;
     --danger-light: #dc2626;
     --danger-dark: #f87171;
@@ -61,6 +65,8 @@
     --surface-panel: var(--surface-panel-light);
     --surface-card: var(--surface-card-light);
     --surface-elevated: var(--surface-elevated-light);
+    --surface-track: var(--surface-track-light);
+    --surface-pill-active: var(--surface-pill-active-light);
     --text-primary: var(--text-primary-light);
     --text-secondary: var(--text-secondary-light);
     --border-hairline: var(--border-hairline-light);
@@ -83,6 +89,8 @@
       --surface-panel: var(--surface-panel-dark);
       --surface-card: var(--surface-card-dark);
       --surface-elevated: var(--surface-elevated-dark);
+      --surface-track: var(--surface-track-dark);
+      --surface-pill-active: var(--surface-pill-active-dark);
       --text-primary: var(--text-primary-dark);
       --text-secondary: var(--text-secondary-dark);
       --border-hairline: var(--border-hairline-dark);
@@ -106,6 +114,11 @@
       --surface-panel: light-dark(var(--surface-panel-light), var(--surface-panel-dark));
       --surface-card: light-dark(var(--surface-card-light), var(--surface-card-dark));
       --surface-elevated: light-dark(var(--surface-elevated-light), var(--surface-elevated-dark));
+      --surface-track: light-dark(var(--surface-track-light), var(--surface-track-dark));
+      --surface-pill-active: light-dark(
+        var(--surface-pill-active-light),
+        var(--surface-pill-active-dark)
+      );
       --text-primary: light-dark(var(--text-primary-light), var(--text-primary-dark));
       --text-secondary: light-dark(var(--text-secondary-light), var(--text-secondary-dark));
       --border-hairline: light-dark(var(--border-hairline-light), var(--border-hairline-dark));

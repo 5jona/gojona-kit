@@ -46,11 +46,11 @@ export interface AppShellProps extends Omit<HTMLAttributes<HTMLElement>, 'title'
 }
 
 const SHELL_VARIANT_CLASSES: Record<AppShellVariant, string> = {
-  page: 'pochita-shell pochita-shell-page flex min-h-dvh w-full flex-col transition-colors duration-200',
+  page: 'gk-shell gk-shell-page flex min-h-dvh w-full flex-col transition-colors duration-200',
   drawer:
-    'pochita-shell pochita-shell-drawer flex h-dvh min-h-0 w-full flex-col overflow-hidden transition-colors duration-200',
+    'gk-shell gk-shell-drawer flex h-dvh min-h-0 w-full flex-col overflow-hidden transition-colors duration-200',
   floating:
-    'pochita-shell pochita-shell-backdrop flex min-h-0 flex-col overflow-hidden transition-[border-radius,border-color,background-color] duration-200',
+    'gk-shell gk-shell-backdrop flex min-h-0 flex-col overflow-hidden transition-[border-radius,border-color,background-color] duration-200',
 };
 
 /**
@@ -94,14 +94,14 @@ export function AppShell({
     const syncBottomOffset = () => {
       const height = el.getBoundingClientRect().height;
       if (height > 0) {
-        rootStyle.setProperty('--pochita-toast-bottom', `${Math.ceil(height + 12)}px`);
+        rootStyle.setProperty('--gk-toast-bottom', `${Math.ceil(height + 12)}px`);
       }
     };
 
     syncBottomOffset();
     if (typeof ResizeObserver === 'undefined') {
       return () => {
-        rootStyle.removeProperty('--pochita-toast-bottom');
+        rootStyle.removeProperty('--gk-toast-bottom');
       };
     }
 
@@ -109,7 +109,7 @@ export function AppShell({
     observer.observe(el);
     return () => {
       observer.disconnect();
-      rootStyle.removeProperty('--pochita-toast-bottom');
+      rootStyle.removeProperty('--gk-toast-bottom');
     };
   }, [bottomSlot]);
 
@@ -158,7 +158,7 @@ export function AppShell({
 
   return (
     <section
-      data-pochita="app-shell"
+      data-gk="app-shell"
       data-variant={variant}
       data-shell-variant={variant}
       data-header-mode={headerMode}
@@ -173,10 +173,10 @@ export function AppShell({
     >
       {showHeader ? (
         isPage ? (
-          <header className="pochita-shell-sticky-header sticky top-0 z-20 shrink-0 border-b border-[var(--border-hairline)]">
+          <header className="gk-shell-sticky-header sticky top-0 z-20 shrink-0 border-b border-[var(--border-hairline)]">
             <div
               className={cn(
-                'pochita-shell-header mx-auto w-full sm:px-6',
+                'gk-shell-header mx-auto w-full sm:px-6',
                 isCompactHeader ? 'px-3.5 py-2' : 'px-4 py-3',
                 resolvedMaxWidth,
               )}
@@ -189,8 +189,8 @@ export function AppShell({
           <header
             className={cn(
               isDrawer
-                ? 'pochita-drawer-header flex shrink-0 items-center justify-between gap-2 border-b border-[var(--glass-divider,var(--border-hairline))]'
-                : 'pochita-shell-header shrink-0 border-b border-[var(--border-hairline)]',
+                ? 'gk-drawer-header flex shrink-0 items-center justify-between gap-2 border-b border-[var(--glass-divider,var(--border-hairline))]'
+                : 'gk-shell-header shrink-0 border-b border-[var(--border-hairline)]',
               isDrawer
                 ? isCompactHeader
                   ? 'px-3 py-1.5'
@@ -208,14 +208,14 @@ export function AppShell({
 
       {isPage ? (
         <main
-          data-pochita="app-shell-body"
+          data-gk="app-shell-body"
           className={cn(
-            'pochita-shell-page-body relative mx-auto flex w-full flex-1 flex-col touch-pan-y py-4',
-            !showHeader && 'pochita-shell-page-body-top-safe',
-            !footer && !bottomSlot && 'pochita-shell-page-body-bottom-safe',
+            'gk-shell-page-body relative mx-auto flex w-full flex-1 flex-col touch-pan-y py-4',
+            !showHeader && 'gk-shell-page-body-top-safe',
+            !footer && !bottomSlot && 'gk-shell-page-body-bottom-safe',
             resolvedMaxWidth,
             isFill ? 'min-h-0 overflow-y-auto overflow-x-hidden' : 'overflow-x-clip',
-            isScrollable && 'pochita-scroller',
+            isScrollable && 'gk-scroller',
             bodyClassName,
           )}
         >
@@ -223,11 +223,11 @@ export function AppShell({
         </main>
       ) : (
         <div
-          data-pochita="app-shell-body"
+          data-gk="app-shell-body"
           className={cn(
             'relative flex min-h-0 flex-1 flex-col touch-pan-y',
             isDrawer ? 'px-3 py-3' : 'p-4',
-            isScrollable ? 'overflow-x-hidden pochita-scroller' : 'overflow-x-clip',
+            isScrollable ? 'overflow-x-hidden gk-scroller' : 'overflow-x-clip',
             bodyClassName,
           )}
         >
@@ -239,8 +239,8 @@ export function AppShell({
         isPage ? (
           <footer
             className={cn(
-              'pochita-shell-footer shrink-0 border-t border-[var(--border-hairline)]',
-              !bottomSlot && 'pochita-shell-footer-bottom-safe',
+              'gk-shell-footer shrink-0 border-t border-[var(--border-hairline)]',
+              !bottomSlot && 'gk-shell-footer-bottom-safe',
             )}
           >
             <div
@@ -257,7 +257,7 @@ export function AppShell({
             className={cn(
               'shrink-0 border-t text-[var(--text-secondary)]',
               isDrawer
-                ? 'pochita-drawer-footer border-[var(--glass-divider,var(--border-hairline))] px-3.5 py-2 text-[11px]'
+                ? 'gk-drawer-footer border-[var(--glass-divider,var(--border-hairline))] px-3.5 py-2 text-[11px]'
                 : 'border-[var(--border-hairline)] px-4 py-2.5 text-xs',
             )}
           >
@@ -269,11 +269,8 @@ export function AppShell({
       {bottomSlot ? (
         <div
           ref={bottomRef}
-          data-pochita="app-shell-bottom"
-          className={cn(
-            'pochita-shell-bottom shrink-0',
-            isPage && !isFill && 'sticky bottom-0 z-20',
-          )}
+          data-gk="app-shell-bottom"
+          className={cn('gk-shell-bottom shrink-0', isPage && !isFill && 'sticky bottom-0 z-20')}
         >
           {isPage ? (
             <div className={cn('mx-auto w-full', resolvedMaxWidth)}>{bottomSlot}</div>

@@ -5,16 +5,16 @@ import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import {
-  createPochitaViteConfig,
   createThemeBootstrapScript,
+  createViteConfig,
   DEFAULT_KIT_ROOT,
   DEFAULT_THEME_ID,
-  pochitaThemeBootstrapPlugin,
   THEME_IDS,
+  themeBootstrapPlugin,
 } from '../index.mjs';
 
-test('pochitaThemeBootstrapPlugin injects script immediately after color-scheme meta before stylesheets', () => {
-  const plugin = pochitaThemeBootstrapPlugin('native-glass');
+test('themeBootstrapPlugin injects script immediately after color-scheme meta before stylesheets', () => {
+  const plugin = themeBootstrapPlugin('native-glass');
   const html = [
     '<!doctype html>',
     '<html>',
@@ -32,7 +32,7 @@ test('pochitaThemeBootstrapPlugin injects script immediately after color-scheme 
   assert.equal(typeof out, 'string');
 
   const metaIdx = out.indexOf('name="color-scheme"');
-  const bootstrapIdx = out.indexOf('pochita:color-scheme');
+  const bootstrapIdx = out.indexOf('gojona:color-scheme');
   const cssIdx = out.indexOf('rel="stylesheet"');
   const moduleIdx = out.indexOf('type="module"');
 
@@ -43,40 +43,40 @@ test('pochitaThemeBootstrapPlugin injects script immediately after color-scheme 
   assert.ok(out.includes("dataset.surface='native-glass'"));
 });
 
-test('pochitaThemeBootstrapPlugin adds color-scheme meta before script when missing', () => {
-  const plugin = pochitaThemeBootstrapPlugin('standalone');
+test('themeBootstrapPlugin adds color-scheme meta before script when missing', () => {
+  const plugin = themeBootstrapPlugin('standalone');
   const html = '<html><head><title>Test</title></head><body></body></html>';
 
   const out = plugin.transformIndexHtml.handler(html);
   assert.equal(typeof out, 'string');
-  assert.ok(out.indexOf('name="color-scheme"') < out.indexOf('pochita:color-scheme'));
+  assert.ok(out.indexOf('name="color-scheme"') < out.indexOf('gojona:color-scheme'));
   assert.ok(!out.includes('dataset.surface'));
 });
 
-test('pochitaThemeBootstrapPlugin is idempotent when bootstrap script is already present', () => {
-  const plugin = pochitaThemeBootstrapPlugin('standalone');
+test('themeBootstrapPlugin is idempotent when bootstrap script is already present', () => {
+  const plugin = themeBootstrapPlugin('standalone');
   const script = createThemeBootstrapScript('standalone');
   const html = `<head><meta name="color-scheme" content="light dark" /><script>${script}</script></head>`;
   assert.equal(plugin.transformIndexHtml.handler(html), html);
 });
 
-test('createPochitaViteConfig derives DEFAULT_KIT_ROOT automatically, resolves absolute fs.allow, and deduplicates react/react-dom', () => {
+test('createViteConfig derives DEFAULT_KIT_ROOT automatically, resolves absolute fs.allow, and deduplicates react/react-dom', () => {
   const expectedKitRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
   assert.equal(DEFAULT_KIT_ROOT, expectedKitRoot);
 
-  const prevEnv = process.env.POCHITA_KIT_ROOT;
+  const prevEnv = process.env.GOJONA_KIT_ROOT;
   try {
-    delete process.env.POCHITA_KIT_ROOT;
-    const defaultCfg = createPochitaViteConfig();
+    delete process.env.GOJONA_KIT_ROOT;
+    const defaultCfg = createViteConfig();
     assert.ok(defaultCfg.server?.fs?.allow?.includes(expectedKitRoot));
     assert.ok(defaultCfg.server?.fs?.allow?.every((p) => path.isAbsolute(p)));
     assert.deepEqual(defaultCfg.resolve?.dedupe, ['react', 'react-dom']);
 
-    process.env.POCHITA_KIT_ROOT = '/tmp/custom-env-kit-root';
-    const envCfg = createPochitaViteConfig();
+    process.env.GOJONA_KIT_ROOT = '/tmp/custom-env-kit-root';
+    const envCfg = createViteConfig();
     assert.ok(envCfg.server?.fs?.allow?.includes('/tmp/custom-env-kit-root'));
 
-    const explicitCfg = createPochitaViteConfig({
+    const explicitCfg = createViteConfig({
       kitRoot: '/tmp/explicit-kit-root',
       resolve: { dedupe: ['custom-pkg'] },
     });
@@ -85,9 +85,9 @@ test('createPochitaViteConfig derives DEFAULT_KIT_ROOT automatically, resolves a
     assert.deepEqual(explicitCfg.resolve?.dedupe, ['react', 'react-dom', 'custom-pkg']);
   } finally {
     if (prevEnv !== undefined) {
-      process.env.POCHITA_KIT_ROOT = prevEnv;
+      process.env.GOJONA_KIT_ROOT = prevEnv;
     } else {
-      delete process.env.POCHITA_KIT_ROOT;
+      delete process.env.GOJONA_KIT_ROOT;
     }
   }
 });
@@ -101,16 +101,16 @@ test('THEME_IDS and DEFAULT_THEME_ID drive createThemeBootstrapScript as single 
   assert.ok(script.includes('document.documentElement.dataset.colorScheme='));
 });
 
-test('createPochitaViteConfig configures devHmr and POCHITA_DEBUG / sourcemap options', () => {
-  const prevDebug = process.env.POCHITA_DEBUG;
+test('createViteConfig configures devHmr and GOJONA_DEBUG / sourcemap options', () => {
+  const prevDebug = process.env.GOJONA_DEBUG;
   try {
-    delete process.env.POCHITA_DEBUG;
-    const baseCfg = createPochitaViteConfig({ port: 5199 });
+    delete process.env.GOJONA_DEBUG;
+    const baseCfg = createViteConfig({ port: 5199 });
     assert.equal(baseCfg.server?.hmr, undefined);
     assert.equal(baseCfg.build?.sourcemap, undefined);
 
     // Boolean devHmr defaults to loopback WS on configured port
-    const boolHmrCfg = createPochitaViteConfig({ port: 5199, devHmr: true });
+    const boolHmrCfg = createViteConfig({ port: 5199, devHmr: true });
     assert.deepEqual(boolHmrCfg.server?.hmr, {
       host: '127.0.0.1',
       port: 5199,
@@ -118,7 +118,7 @@ test('createPochitaViteConfig configures devHmr and POCHITA_DEBUG / sourcemap op
     });
 
     // Object devHmr overrides host/port/protocol/clientPort
-    const customHmrCfg = createPochitaViteConfig({
+    const customHmrCfg = createViteConfig({
       port: 5199,
       devHmr: { host: '127.0.0.1', port: 5201, protocol: 'wss', clientPort: 443 },
     });
@@ -129,36 +129,36 @@ test('createPochitaViteConfig configures devHmr and POCHITA_DEBUG / sourcemap op
       clientPort: 443,
     });
 
-    // POCHITA_DEBUG=1 enables production sourcemap automatically
-    process.env.POCHITA_DEBUG = '1';
-    const debugCfg = createPochitaViteConfig();
+    // GOJONA_DEBUG=1 enables production sourcemap automatically
+    process.env.GOJONA_DEBUG = '1';
+    const debugCfg = createViteConfig();
     assert.equal(debugCfg.build?.sourcemap, true);
 
-    // Explicit sourcemap option overrides POCHITA_DEBUG
-    const explicitFalseCfg = createPochitaViteConfig({ sourcemap: false });
+    // Explicit sourcemap option overrides GOJONA_DEBUG
+    const explicitFalseCfg = createViteConfig({ sourcemap: false });
     assert.equal(explicitFalseCfg.build?.sourcemap, false);
   } finally {
     if (prevDebug !== undefined) {
-      process.env.POCHITA_DEBUG = prevDebug;
+      process.env.GOJONA_DEBUG = prevDebug;
     } else {
-      delete process.env.POCHITA_DEBUG;
+      delete process.env.GOJONA_DEBUG;
     }
   }
 });
 
-test('createPochitaViteConfig supports toggling react, tailwindcss, and themeBootstrap plugins', () => {
+test('createViteConfig supports toggling react, tailwindcss, and themeBootstrap plugins', () => {
   const flattenPluginNames = (plugins) =>
     (plugins ?? [])
       .flat(Number.POSITIVE_INFINITY)
       .filter((p) => p && typeof p === 'object' && 'name' in p)
       .map((p) => p.name);
 
-  const defaultNames = flattenPluginNames(createPochitaViteConfig().plugins);
-  assert.ok(defaultNames.includes('pochita:theme-bootstrap'));
+  const defaultNames = flattenPluginNames(createViteConfig().plugins);
+  assert.ok(defaultNames.includes('gojona:theme-bootstrap'));
   assert.ok(defaultNames.some((name) => name.includes('react')));
   assert.ok(defaultNames.some((name) => name.includes('tailwindcss')));
 
-  const bareCfg = createPochitaViteConfig({
+  const bareCfg = createViteConfig({
     react: false,
     tailwindcss: false,
     themeBootstrap: false,
@@ -166,13 +166,13 @@ test('createPochitaViteConfig supports toggling react, tailwindcss, and themeBoo
   assert.deepEqual(bareCfg.plugins, []);
 
   const thinShellNames = flattenPluginNames(
-    createPochitaViteConfig({
+    createViteConfig({
       react: false,
       tailwindcss: false,
       themeBootstrap: true,
     }).plugins,
   );
-  assert.deepEqual(thinShellNames, ['pochita:theme-bootstrap']);
+  assert.deepEqual(thinShellNames, ['gojona:theme-bootstrap']);
 });
 
 test('biome.base.json excludes vendored third-party directories', () => {

@@ -51,7 +51,7 @@ export function Slider({
 
   return (
     <div
-      data-pochita="slider"
+      data-gk="slider"
       data-swipe-ignore=""
       data-state={disabled ? 'disabled' : 'enabled'}
       data-testid={dataTestId}
@@ -86,7 +86,7 @@ export function Slider({
               }
             : undefined
         }
-        className="relative flex h-6 w-full touch-none select-none items-center data-[disabled]:opacity-45"
+        className="relative flex h-6 w-full touch-none select-none items-center data-[disabled]:opacity-65"
       >
         <SliderPrimitive.Track className="relative h-2 w-full grow overflow-hidden rounded-[var(--radius-pill)] border border-[var(--border-hairline)] bg-[var(--surface-elevated)]">
           <SliderPrimitive.Range className="absolute h-full rounded-[var(--radius-pill)] bg-[var(--accent)]" />
@@ -114,7 +114,7 @@ export function Slider({
                   onValueCommit?.(preset.value);
                 }}
                 className={cn(
-                  'cursor-pointer rounded-[var(--radius-pill)] border px-2.5 py-1 text-[11px] font-medium tabular-nums transition-colors disabled:pointer-events-none disabled:opacity-45',
+                  'cursor-pointer rounded-[var(--radius-pill)] border px-2.5 py-1 text-[11px] font-medium tabular-nums transition-colors disabled:pointer-events-none disabled:opacity-65 disabled:saturate-50',
                   active
                     ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-fg)]'
                     : 'border-[var(--border-hairline)] bg-[var(--surface-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]',

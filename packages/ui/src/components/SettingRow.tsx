@@ -26,13 +26,13 @@ export function SettingRow({
 }: SettingRowProps) {
   return (
     <div
-      data-pochita="setting-row"
+      data-gk="setting-row"
       data-variant={variant}
       data-testid={dataTestId}
       className={cn(
         'flex items-center justify-between gap-3',
         variant === 'elevated'
-          ? 'pochita-setting-row rounded-[var(--radius-control)] border border-[var(--border-hairline)] bg-[var(--surface-elevated)] px-3.5 py-2.5'
+          ? 'gk-setting-row rounded-[var(--radius-control)] border border-[var(--border-hairline)] bg-[var(--surface-elevated)] px-3.5 py-2.5'
           : 'py-1',
         className,
       )}

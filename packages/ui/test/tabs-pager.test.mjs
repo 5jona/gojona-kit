@@ -38,7 +38,7 @@ function createFakeElement({
       attrMap.delete(k);
     },
     closest(sel) {
-      if (sel === '[data-pochita="tabs"]') return ownerRoot ?? el;
+      if (sel === '[data-gk="tabs"]') return ownerRoot ?? el;
       return null;
     },
     addEventListener(type, fn) {
@@ -65,7 +65,7 @@ function createFakeElement({
 }
 
 function createFakeTabsFixture({ active = 'overview', viewportWidth = 360 } = {}) {
-  const root = createFakeElement({ attrs: { 'data-pochita': 'tabs' }, offsetWidth: viewportWidth });
+  const root = createFakeElement({ attrs: { 'data-gk': 'tabs' }, offsetWidth: viewportWidth });
   const tabs = ['overview', 'rules', 'logs'];
   const triggers = tabs.map((val, idx) =>
     createFakeElement({
@@ -85,7 +85,7 @@ function createFakeTabsFixture({ active = 'overview', viewportWidth = 360 } = {}
       val,
       createFakeElement({
         attrs: {
-          'data-pochita': 'tabs-content',
+          'data-gk': 'tabs-content',
           'data-tab-value': val,
           'data-state': val === active ? 'active' : 'inactive',
         },
@@ -100,7 +100,7 @@ function createFakeTabsFixture({ active = 'overview', viewportWidth = 360 } = {}
 
   root.querySelectorAll = (selector) => {
     if (selector === '[role="tab"]') return triggers;
-    if (selector === '[data-pochita="tabs-content"]') return [...panels.values()];
+    if (selector === '[data-gk="tabs-content"]') return [...panels.values()];
     return [];
   };
 
@@ -154,7 +154,7 @@ test('Tabs renders sliding indicator pill, overflow-x-clip viewport, keep-mounte
   );
 
   // Sliding pill exists inside TabsList; triggers stay above pill with no static active bg jump
-  assert.ok(keepAliveHtml.includes('data-pochita="tabs-indicator"'));
+  assert.ok(keepAliveHtml.includes('data-gk="tabs-indicator"'));
   assert.ok(keepAliveHtml.includes('aria-hidden="true"'));
   assert.ok(keepAliveHtml.includes('overflow-x-clip'));
   assert.ok(keepAliveHtml.includes('relative z-[1]'));
@@ -421,13 +421,13 @@ test('createTabPagerEngine switches tabs when swiping blank AppShell body space 
   const shellBody = {
     tagName: 'MAIN',
     querySelectorAll(sel) {
-      return sel === '[data-pochita="tabs"][data-swipeable="true"]' ? [fixture.root] : [];
+      return sel === '[data-gk="tabs"][data-swipeable="true"]' ? [fixture.root] : [];
     },
   };
   fixture.root.parentElement = { closest: () => null };
   fixture.root.closest = (sel) => {
-    if (sel === '[data-pochita="app-shell-body"]') return shellBody;
-    if (sel === '[data-pochita="tabs"]') return fixture.root;
+    if (sel === '[data-gk="app-shell-body"]') return shellBody;
+    if (sel === '[data-gk="tabs"]') return fixture.root;
     return null;
   };
 
@@ -449,7 +449,7 @@ test('createTabPagerEngine switches tabs when swiping blank AppShell body space 
     getWindowWidth: () => 360,
   });
 
-  // Target is bare <main> below Tabs (closest('[data-pochita="tabs"]') === null)
+  // Target is bare <main> below Tabs (closest('[data-gk="tabs"]') === null)
   const blankMainTarget = {
     tagName: 'MAIN',
     closest: () => null,

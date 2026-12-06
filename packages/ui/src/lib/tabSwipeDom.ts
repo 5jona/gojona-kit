@@ -3,7 +3,7 @@ const IGNORED_ROLES = new Set(['slider', 'switch', 'tablist']);
 const IGNORE_SELECTOR =
   '[data-swipe-ignore], input, textarea, select, [role="slider"], [role="switch"], [role="tablist"], [contenteditable="true"]';
 const NON_DELEGATED_REGION_SELECTOR =
-  'header, footer, nav, [role="dialog"], [aria-modal="true"], [data-pochita="toast-viewport"]';
+  'header, footer, nav, [role="dialog"], [aria-modal="true"], [data-gk="toast-viewport"]';
 
 interface InspectableNode {
   tagName?: string;
@@ -42,7 +42,7 @@ export function blurStrandedTabTrigger(
   const rootNode = root as unknown as InspectableNode;
   const belongsToRoot =
     typeof activeEl.closest === 'function'
-      ? activeEl.closest('[data-pochita="tabs"]') === root
+      ? activeEl.closest('[data-gk="tabs"]') === root
       : typeof rootNode.contains === 'function' && rootNode.contains(activeEl);
   if (!belongsToRoot) return false;
   activeEl.blur();
@@ -129,9 +129,9 @@ export function hasScrollableHorizontalAncestor(
 }
 
 /**
- * Resolves the gesture listener surface for `root` (`[data-pochita="tabs"]`).
- * Top-level `<Tabs>` attach to their enclosing `[data-pochita="app-shell-body"]` (or owned
- * descendant `[data-pochita="app-shell-body"]` when `<Tabs>` wraps `<AppShell>`, or fallback
+ * Resolves the gesture listener surface for `root` (`[data-gk="tabs"]`).
+ * Top-level `<Tabs>` attach to their enclosing `[data-gk="app-shell-body"]` (or owned
+ * descendant `[data-gk="app-shell-body"]` when `<Tabs>` wraps `<AppShell>`, or fallback
  * `<main>` / `document.body`) so horizontal swipes in empty vertical/horizontal margins work
  * while headers and bottom dock chrome remain isolated. Nested `<Tabs>` stay scoped to `root`.
  */
@@ -142,24 +142,20 @@ export function resolveSwipeSurface(root: HTMLElement | null): HTMLElement | nul
     querySelectorAll?: (selector: string) => Iterable<InspectableNode>;
   };
   const parentEl = rootNode.parentElement ?? null;
-  if (
-    parentEl &&
-    typeof parentEl.closest === 'function' &&
-    parentEl.closest('[data-pochita="tabs"]')
-  ) {
+  if (parentEl && typeof parentEl.closest === 'function' && parentEl.closest('[data-gk="tabs"]')) {
     return root;
   }
   if (typeof rootNode.closest === 'function') {
-    const shellBody = rootNode.closest('[data-pochita="app-shell-body"]') as HTMLElement | null;
+    const shellBody = rootNode.closest('[data-gk="app-shell-body"]') as HTMLElement | null;
     if (shellBody) return shellBody;
     const mainEl = rootNode.closest('main') as HTMLElement | null;
     if (mainEl) return mainEl;
   }
   if (typeof rootNode.querySelectorAll === 'function') {
-    for (const candidate of rootNode.querySelectorAll('[data-pochita="app-shell-body"]')) {
+    for (const candidate of rootNode.querySelectorAll('[data-gk="app-shell-body"]')) {
       if (typeof candidate.closest !== 'function') continue;
-      if (candidate.closest('[data-pochita="tabs"]') !== root) continue;
-      if (candidate.closest('[data-pochita="tabs-content"]')) continue;
+      if (candidate.closest('[data-gk="tabs"]') !== root) continue;
+      if (candidate.closest('[data-gk="tabs-content"]')) continue;
       return candidate as unknown as HTMLElement;
     }
   }
@@ -167,7 +163,7 @@ export function resolveSwipeSurface(root: HTMLElement | null): HTMLElement | nul
 }
 
 /**
- * Checks whether a touch/pointer start `target` belongs to `root` (`[data-pochita="tabs"]`),
+ * Checks whether a touch/pointer start `target` belongs to `root` (`[data-gk="tabs"]`),
  * either directly inside `root` (and not inside a deeper nested `<Tabs>`) or via delegated
  * blank-space capture on `surface` when `root` is the sole visible top-level swipeable `<Tabs>`.
  */
@@ -181,14 +177,11 @@ export function isSwipeTargetOwnedByTabs(
 
   let nearestTabs: unknown = null;
   if (typeof targetNode.closest === 'function') {
-    nearestTabs = targetNode.closest('[data-pochita="tabs"]');
+    nearestTabs = targetNode.closest('[data-gk="tabs"]');
   } else {
     let cur: InspectableNode | null = targetNode;
     while (cur && typeof cur === 'object') {
-      if (
-        readAttr(cur, 'data-pochita') === 'tabs' ||
-        cur === (root as unknown as InspectableNode)
-      ) {
+      if (readAttr(cur, 'data-gk') === 'tabs' || cur === (root as unknown as InspectableNode)) {
         nearestTabs = cur;
         break;
       }
@@ -216,11 +209,9 @@ export function isSwipeTargetOwnedByTabs(
 
   let topLevelVisibleCount = 0;
   let matchesRoot = false;
-  for (const candidate of surfaceNode.querySelectorAll(
-    '[data-pochita="tabs"][data-swipeable="true"]',
-  )) {
+  for (const candidate of surfaceNode.querySelectorAll('[data-gk="tabs"][data-swipeable="true"]')) {
     const parent = candidate.parentElement ?? candidate.parentNode ?? null;
-    if (parent && typeof parent.closest === 'function' && parent.closest('[data-pochita="tabs"]')) {
+    if (parent && typeof parent.closest === 'function' && parent.closest('[data-gk="tabs"]')) {
       continue;
     }
     if (typeof candidate.closest === 'function' && candidate.closest('[hidden]')) {

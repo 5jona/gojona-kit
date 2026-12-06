@@ -1,22 +1,22 @@
 /**
  * Canonical allowlist of registered theme identifiers.
  */
-export const THEME_IDS = Object.freeze(['coloros-glass', 'modern-saas-dark']);
+export const THEME_IDS = Object.freeze(['frosted-glass', 'modern-saas-dark']);
 
 /**
  * Default theme identifier applied when no persisted preference exists.
  */
-export const DEFAULT_THEME_ID = 'coloros-glass';
+export const DEFAULT_THEME_ID = 'frosted-glass';
 
 /**
  * `localStorage` key storing the active theme identifier.
  */
-export const STORAGE_KEY_THEME = 'pochita:theme';
+export const STORAGE_KEY_THEME = 'gojona:theme';
 
 /**
  * `localStorage` key storing the active color mode (`light` | `dark` | `system`).
  */
-export const STORAGE_KEY_SCHEME = 'pochita:color-scheme';
+export const STORAGE_KEY_SCHEME = 'gojona:color-scheme';
 
 /**
  * Canonical list of semantic CSS custom properties shared across all themes.

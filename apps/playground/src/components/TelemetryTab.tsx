@@ -74,7 +74,7 @@ export function TelemetryTab({ onLog }: TelemetryTabProps) {
 
   return (
     <div className="flex flex-col gap-3.5">
-      <div className="pochita-metrics-grid">
+      <div className="gk-metrics-grid">
         <MetricTile
           label="功耗负载"
           value="18.4"

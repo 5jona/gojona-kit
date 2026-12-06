@@ -107,7 +107,7 @@ export function Sparkline({
       height={height}
       viewBox={`0 0 ${width} ${height}`}
       preserveAspectRatio="none"
-      data-pochita="sparkline"
+      data-gk="sparkline"
       data-tone={tone}
       data-points={String(values.length)}
       data-testid={dataTestId}

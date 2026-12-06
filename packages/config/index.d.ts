@@ -28,7 +28,7 @@ export declare const DEFAULT_KIT_ROOT: string;
 /**
  * HMR server configuration for embedded WebView and browser preview dev servers.
  */
-export interface PochitaDevHmrOptions {
+export interface DevHmrOptions {
   host?: string;
   port?: number;
   protocol?: 'ws' | 'wss';
@@ -36,9 +36,9 @@ export interface PochitaDevHmrOptions {
 }
 
 /**
- * Configuration options accepted by `createPochitaViteConfig`.
+ * Configuration options accepted by `createViteConfig`.
  */
-export interface PochitaViteConfigOptions {
+export interface ViteConfigOptions {
   /** Output directory for production builds (defaults to `'dist'`). */
   outDir?: string;
   /** Dev server port (defaults to `5173`). */
@@ -54,8 +54,8 @@ export interface PochitaViteConfigOptions {
   /** Whether to inject the synchronous zero-flash theme bootstrap script (defaults to `true`). */
   themeBootstrap?: boolean;
   /** Optional loopback HMR WebSocket configuration. */
-  devHmr?: boolean | PochitaDevHmrOptions;
-  /** Explicit sourcemap generation mode (defaults to `true` when `POCHITA_DEBUG=1`). */
+  devHmr?: boolean | DevHmrOptions;
+  /** Explicit sourcemap generation mode (defaults to `true` when `GOJONA_DEBUG=1`). */
   sourcemap?: boolean | 'inline' | 'hidden';
   /** Additional Vite plugins appended after built-in presets. */
   plugins?: PluginOption[];
@@ -72,20 +72,20 @@ export interface PochitaViteConfigOptions {
  * `<meta name="color-scheme">` (before stylesheets and module scripts) so first
  * paint never flashes.
  */
-export declare function pochitaThemeBootstrapPlugin(surface?: ThemeSurfaceMode): Plugin;
+export declare function themeBootstrapPlugin(surface?: ThemeSurfaceMode): Plugin;
 
 /**
  * Creates a standardized Vite configuration for offline Android WebView
  * and embedded WebUI bundles using relative `./` asset paths.
  */
-export declare function createPochitaViteConfig(options?: PochitaViteConfigOptions): UserConfig;
+export declare function createViteConfig(options?: ViteConfigOptions): UserConfig;
 
 /**
- * Legacy alias for `createPochitaViteConfig`.
+ * Legacy alias for `createViteConfig`.
  */
-export declare const createWebUIViteConfig: typeof createPochitaViteConfig;
+export declare const createWebUIViteConfig: typeof createViteConfig;
 
 /**
- * Legacy camelCase alias for `createPochitaViteConfig`.
+ * Legacy camelCase alias for `createViteConfig`.
  */
-export declare const createWebUiViteConfig: typeof createPochitaViteConfig;
+export declare const createWebUiViteConfig: typeof createViteConfig;

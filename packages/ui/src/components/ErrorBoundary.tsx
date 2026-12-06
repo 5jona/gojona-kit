@@ -134,11 +134,11 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
     return (
       <div
         role="alert"
-        data-pochita="error-boundary"
+        data-gk="error-boundary"
         data-state="error"
         data-testid={this.props['data-testid']}
         className={cn(
-          'pochita-card flex flex-col gap-3 border border-[color-mix(in_oklab,var(--danger)_36%,transparent)] p-4 text-[var(--text-primary)]',
+          'gk-card flex flex-col gap-3 border border-[color-mix(in_oklab,var(--danger)_36%,transparent)] p-4 text-[var(--text-primary)]',
           this.props.className,
         )}
       >
@@ -211,7 +211,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
         </div>
 
         {showStack && stackText ? (
-          <pre className="pochita-scroller max-h-48 overflow-auto rounded-[var(--radius-control)] border border-[var(--border-hairline)] bg-[var(--surface-elevated)] p-2.5 font-mono text-[11px] leading-relaxed text-[var(--text-secondary)]">
+          <pre className="gk-scroller max-h-48 overflow-auto rounded-[var(--radius-control)] border border-[var(--border-hairline)] bg-[var(--surface-elevated)] p-2.5 font-mono text-[11px] leading-relaxed text-[var(--text-secondary)]">
             {stackText}
           </pre>
         ) : null}

@@ -105,7 +105,7 @@ test('LogConsole preserves backward compatibility and renders optional search/fi
       'data-testid': 'legacy-console',
     }),
   );
-  assert.ok(minimalHtml.includes('data-pochita="log-console"'));
+  assert.ok(minimalHtml.includes('data-gk="log-console"'));
   assert.ok(minimalHtml.includes('data-testid="legacy-console"'));
   assert.ok(minimalHtml.includes('诊断日志 (0)'));
   assert.ok(minimalHtml.includes('暂无日志记录'));
@@ -163,7 +163,7 @@ test('BridgeTraceInspector renders summary badges, filter controls, actions, and
       'data-testid': 'trace-inspector',
     }),
   );
-  assert.ok(html.includes('data-pochita="bridge-trace-inspector"'));
+  assert.ok(html.includes('data-gk="bridge-trace-inspector"'));
   assert.ok(html.includes('data-testid="trace-inspector"'));
   assert.ok(html.includes('共 3 条'));
   assert.ok(html.includes('错误 1'));

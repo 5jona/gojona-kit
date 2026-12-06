@@ -33,12 +33,12 @@ export function MetricTile({
 }: MetricTileProps) {
   return (
     <div
-      data-pochita="metric-tile"
+      data-gk="metric-tile"
       data-metric-label={label}
       data-metric-value={String(value)}
       data-testid={dataTestId}
       className={cn(
-        'pochita-card flex min-w-0 flex-col justify-between gap-2 overflow-hidden p-3 transition-colors duration-150',
+        'gk-card flex min-w-0 flex-col justify-between gap-2 overflow-hidden p-3 transition-colors duration-150',
         className,
       )}
     >

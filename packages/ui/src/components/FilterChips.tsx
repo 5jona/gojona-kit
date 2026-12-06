@@ -70,7 +70,7 @@ export function FilterChips<T extends string = string>(props: FilterChipsProps<T
   return (
     <fieldset
       aria-label={ariaLabel}
-      data-pochita="filter-chips"
+      data-gk="filter-chips"
       data-selection-mode={isMulti ? 'multiple' : 'single'}
       data-testid={dataTestId}
       className={cn(
@@ -95,7 +95,7 @@ export function FilterChips<T extends string = string>(props: FilterChipsProps<T
               }
             }}
             className={cn(
-              'inline-flex shrink-0 cursor-pointer select-none items-center gap-1.5 whitespace-nowrap rounded-[var(--radius-pill)] border px-3 py-1 text-xs font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] disabled:pointer-events-none disabled:opacity-45',
+              'inline-flex shrink-0 cursor-pointer select-none items-center gap-1.5 whitespace-nowrap rounded-[var(--radius-pill)] border px-3 py-1 text-xs font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] disabled:pointer-events-none disabled:opacity-65 disabled:saturate-50',
               active
                 ? 'border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-fg)]'
                 : 'border-[var(--border-hairline)] bg-[var(--surface-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]',

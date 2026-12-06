@@ -92,8 +92,8 @@ test('@gojona/bridge/core (src/core.ts and built dist/core.js) has zero React im
   // Pure deduplicator works without React
   const sent = [];
   const dedup = createThemeSyncDeduplicator((payload) => sent.push(payload));
-  dedup.sync({ themeId: 'coloros-glass', colorScheme: 'dark' });
-  dedup.sync({ themeId: 'coloros-glass', colorScheme: 'dark' });
+  dedup.sync({ themeId: 'frosted-glass', colorScheme: 'dark' });
+  dedup.sync({ themeId: 'frosted-glass', colorScheme: 'dark' });
   assert.equal(sent.length, 1);
 
   // Compiled dist/core.js also loads cleanly in pure Node with zero React references

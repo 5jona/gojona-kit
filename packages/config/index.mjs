@@ -37,14 +37,14 @@ const HEAD_OPEN_RE = /<head[^>]*>/i;
  *
  * @param {'standalone' | 'native-glass'} [surface='standalone']
  */
-export function pochitaThemeBootstrapPlugin(surface = 'standalone') {
+export function themeBootstrapPlugin(surface = 'standalone') {
   const scriptContent = createThemeBootstrapScript(surface);
   return {
-    name: 'pochita:theme-bootstrap',
+    name: 'gojona:theme-bootstrap',
     transformIndexHtml: {
       order: 'pre',
       handler(html) {
-        if (html.includes('pochita:color-scheme')) {
+        if (html.includes(STORAGE_KEY_SCHEME)) {
           return html;
         }
         if (COLOR_SCHEME_META_RE.test(html)) {
@@ -94,7 +94,7 @@ export function pochitaThemeBootstrapPlugin(surface = 'standalone') {
  * @param {object} [options.server={}]
  * @param {object} [options.resolve={}]
  */
-export function createPochitaViteConfig(options = {}) {
+export function createViteConfig(options = {}) {
   const {
     outDir = 'dist',
     port = 5173,
@@ -111,7 +111,7 @@ export function createPochitaViteConfig(options = {}) {
     resolve = {},
   } = options;
 
-  const explicitKitRoot = kitRoot ?? process.env.POCHITA_KIT_ROOT?.trim();
+  const explicitKitRoot = kitRoot ?? process.env.GOJONA_KIT_ROOT?.trim();
   const rawKitRoot = explicitKitRoot || DEFAULT_KIT_ROOT;
   const resolvedKitRoot = rawKitRoot ? path.resolve(rawKitRoot) : undefined;
   const existingAllow = (server?.fs?.allow ?? []).map((entry) => path.resolve(entry));
@@ -186,10 +186,10 @@ export function createPochitaViteConfig(options = {}) {
         : undefined;
 
   const resolvedSourcemap =
-    sourcemap !== undefined ? sourcemap : process.env.POCHITA_DEBUG === '1' ? true : undefined;
+    sourcemap !== undefined ? sourcemap : process.env.GOJONA_DEBUG === '1' ? true : undefined;
 
   const resolvedPlugins = [
-    ...(themeBootstrap ? [pochitaThemeBootstrapPlugin(surface)] : []),
+    ...(themeBootstrap ? [themeBootstrapPlugin(surface)] : []),
     ...(useReact ? [react()] : []),
     ...(useTailwindcss ? [tailwindcss()] : []),
     ...plugins,
@@ -219,11 +219,11 @@ export function createPochitaViteConfig(options = {}) {
 }
 
 /**
- * Legacy alias for `createPochitaViteConfig`.
+ * Legacy alias for `createViteConfig`.
  */
-export const createWebUIViteConfig = createPochitaViteConfig;
+export const createWebUIViteConfig = createViteConfig;
 
 /**
- * Legacy camelCase alias for `createPochitaViteConfig`.
+ * Legacy camelCase alias for `createViteConfig`.
  */
-export const createWebUiViteConfig = createPochitaViteConfig;
+export const createWebUiViteConfig = createViteConfig;

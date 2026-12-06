@@ -115,8 +115,8 @@ test('parseClickThroughChangedEvent validates boolean clickThrough payloads', ()
 
 test('extractPluginAppearance parses valid panel themeId and colorMode safely', () => {
   assert.deepEqual(
-    extractPluginAppearance({ panel: { themeId: 'coloros-glass', colorMode: 'dark' } }),
-    { themeId: 'coloros-glass', colorMode: 'dark' },
+    extractPluginAppearance({ panel: { themeId: 'frosted-glass', colorMode: 'dark' } }),
+    { themeId: 'frosted-glass', colorMode: 'dark' },
   );
   assert.deepEqual(
     extractPluginAppearance({ panel: { themeId: '  modern-saas-dark  ', colorMode: 'invalid' } }),
@@ -364,7 +364,7 @@ test('useDynamicThemeState enforces allowlisted CSS variables and clears stale k
 
     // 1st update: includes allowlisted --accent and --border-hairline plus non-allowlisted --untrusted-var
     mockTransport.emit('theme.paletteUpdated', {
-      themeId: 'coloros-glass',
+      themeId: 'frosted-glass',
       isDark: true,
       seedArgb: 0xff0066ff,
       lumaHint: 0.5,
@@ -385,7 +385,7 @@ test('useDynamicThemeState enforces allowlisted CSS variables and clears stale k
 
     // 2nd update: omits --border-hairline; stale --border-hairline must be cleared from DOM and state
     mockTransport.emit('theme.paletteUpdated', {
-      themeId: 'coloros-glass',
+      themeId: 'frosted-glass',
       isDark: true,
       seedArgb: 0xff3b82f6,
       lumaHint: 0.5,
@@ -569,7 +569,7 @@ test('useSyncedPluginTheme prevents stale config.get from overwriting fresher co
     });
     assert.deepEqual(appliedThemes, ['modern-saas-dark']);
 
-    resolveConfigGet({ panel: { themeId: 'coloros-glass', colorMode: 'light' } });
+    resolveConfigGet({ panel: { themeId: 'frosted-glass', colorMode: 'light' } });
     await Promise.resolve();
     await Promise.resolve();
     assert.deepEqual(appliedThemes, ['modern-saas-dark']);

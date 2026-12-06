@@ -38,19 +38,19 @@ const TabsListVariantContext = createContext<TabsListVariant>('pill');
 
 const ROOT_CLS = 'relative flex min-h-0 min-w-0 flex-1 flex-col overflow-x-clip touch-pan-y';
 const LIST_CLS =
-  'relative inline-flex w-full min-w-0 max-w-full shrink-0 items-center gap-1 overflow-x-auto touch-pan-x rounded-[var(--radius-control)] border border-[var(--border-hairline)] bg-[var(--surface-elevated)] p-1 [scrollbar-width:none]';
+  'relative inline-flex w-full min-w-0 max-w-full shrink-0 items-center gap-1 overflow-x-auto touch-pan-x rounded-[var(--radius-control)] border border-[var(--border-hairline)] bg-[var(--surface-track)] p-1 [scrollbar-width:none]';
 const DOCK_LIST_CLS =
-  'pochita-tabs-dock relative flex w-full min-w-0 max-w-full shrink-0 items-stretch gap-1 overflow-x-auto touch-pan-x border border-[var(--border-hairline)] bg-[var(--surface-elevated)] p-1 [scrollbar-width:none]';
+  'gk-tabs-dock relative flex w-full min-w-0 max-w-full shrink-0 items-stretch gap-1 overflow-x-auto touch-pan-x border border-[var(--border-hairline)] bg-[var(--surface-track)] p-1 [scrollbar-width:none]';
 const INDICATOR_CLS =
-  'pointer-events-none absolute top-1 bottom-1 left-0 z-0 w-[100px] origin-left rounded-[calc(var(--radius-control)-3px)] bg-[var(--surface-card)] shadow-sm opacity-0';
+  'pointer-events-none absolute top-1 bottom-1 left-0 z-0 w-[100px] origin-left rounded-[calc(var(--radius-control)-3px)] bg-[var(--surface-pill-active)] ring-1 ring-inset ring-[var(--border-hairline)] shadow-sm opacity-0';
 const DOCK_INDICATOR_CLS =
-  'pointer-events-none absolute top-1 bottom-1 left-0 z-0 w-[100px] origin-left rounded-[calc(var(--radius-card)-4px)] bg-[var(--surface-card)] shadow-sm opacity-0';
+  'pointer-events-none absolute top-1 bottom-1 left-0 z-0 w-[100px] origin-left rounded-[calc(var(--radius-card)-4px)] bg-[var(--surface-pill-active)] ring-1 ring-inset ring-[var(--border-hairline)] shadow-sm opacity-0';
 const TRIGGER_CLS =
   'relative z-[1] inline-flex min-w-0 flex-1 shrink-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-[calc(var(--radius-control)-3px)] px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--accent)] hover:text-[var(--text-primary)] data-[state=active]:text-[var(--text-primary)]';
 const DOCK_TRIGGER_CLS =
-  'pochita-tabs-dock-trigger relative z-[1] inline-flex min-h-[56px] min-w-0 flex-1 shrink-0 cursor-pointer flex-col items-center justify-center gap-1 whitespace-nowrap rounded-[calc(var(--radius-card)-4px)] px-2 py-1.5 text-[11px] font-medium leading-tight text-[var(--text-secondary)] transition-[color,opacity] duration-150 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--accent)] hover:text-[var(--text-primary)] data-[state=active]:font-semibold data-[state=active]:text-[var(--accent)]';
+  'gk-tabs-dock-trigger relative z-[1] inline-flex min-h-[56px] min-w-0 flex-1 shrink-0 cursor-pointer flex-col items-center justify-center gap-1 whitespace-nowrap rounded-[calc(var(--radius-card)-4px)] px-2 py-1.5 text-[11px] font-medium leading-tight text-[var(--text-secondary)] transition-[color,opacity] duration-150 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--accent)] hover:text-[var(--text-primary)] data-[state=active]:font-semibold data-[state=active]:text-[var(--accent)]';
 const CONTENT_CLS =
-  'mt-3.5 min-w-0 flex-1 touch-pan-y focus-visible:outline-none [&[hidden]]:hidden [[data-pochita="app-shell-body"]>&]:mt-0';
+  'mt-3.5 min-w-0 flex-1 touch-pan-y focus-visible:outline-none [&[hidden]]:hidden [[data-gk="app-shell-body"]>&]:mt-0';
 
 const POINTER_FOCUS_WINDOW_MS = 500;
 const nowMs = (): number => (typeof performance !== 'undefined' ? performance.now() : Date.now());
@@ -139,7 +139,7 @@ export function Tabs({
       <TabsPrimitive.Root
         {...props}
         ref={rootRef}
-        data-pochita="tabs"
+        data-gk="tabs"
         data-swipeable={swipeable ? 'true' : 'false'}
         className={cn(ROOT_CLS, className)}
         value={currentValue}
@@ -159,7 +159,7 @@ export function TabsList({ variant = 'pill', className, children, ...props }: Ta
     <TabsListVariantContext.Provider value={variant}>
       <TabsPrimitive.List
         ref={listRef}
-        data-pochita="tabs-list"
+        data-gk="tabs-list"
         data-variant={variant}
         className={cn(isDock ? DOCK_LIST_CLS : LIST_CLS, className)}
         {...props}
@@ -167,7 +167,7 @@ export function TabsList({ variant = 'pill', className, children, ...props }: Ta
         <span
           ref={indicatorRef}
           aria-hidden="true"
-          data-pochita="tabs-indicator"
+          data-gk="tabs-indicator"
           data-variant={variant}
           className={isDock ? DOCK_INDICATOR_CLS : INDICATOR_CLS}
         />
@@ -200,7 +200,7 @@ export function TabsTrigger({
 
   return (
     <TabsPrimitive.Trigger
-      data-pochita="tabs-trigger"
+      data-gk="tabs-trigger"
       data-variant={listVariant}
       data-tab-value={props.value}
       className={cn(listVariant === 'dock' ? DOCK_TRIGGER_CLS : TRIGGER_CLS, className)}
@@ -258,7 +258,7 @@ export function TabsContent({ className, forceMount, hidden, ...props }: TabsCon
 
   return (
     <TabsPrimitive.Content
-      data-pochita="tabs-content"
+      data-gk="tabs-content"
       data-tab-value={props.value}
       forceMount={resolvedForceMount}
       hidden={resolvedHidden}

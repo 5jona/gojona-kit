@@ -46,7 +46,7 @@ export function ProgressBar({
 
   return (
     <div
-      data-pochita="progress-bar"
+      data-gk="progress-bar"
       data-tone={tone}
       data-size={size}
       data-value={String(clamped)}

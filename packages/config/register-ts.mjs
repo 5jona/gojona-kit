@@ -6,9 +6,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 function findMonorepoPackagesRoot() {
   const candidates = [
     path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'),
-    ...(process.env.POCHITA_KIT_ROOT
-      ? [path.resolve(process.env.POCHITA_KIT_ROOT, 'packages')]
-      : []),
+    ...(process.env.GOJONA_KIT_ROOT ? [path.resolve(process.env.GOJONA_KIT_ROOT, 'packages')] : []),
   ];
   for (const candidate of candidates) {
     if (

@@ -74,6 +74,8 @@
     --card-shadow: var(--card-shadow-light);
     --surface-toast: var(--surface-toast-light);
     --thumb-bg: var(--thumb-bg-light);
+    --surface-track: var(--surface-elevated);
+    --surface-pill-active: var(--surface-card);
 
     @media (prefers-color-scheme: dark) {
       --surface-canvas: var(--surface-canvas-dark);
