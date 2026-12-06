@@ -22,24 +22,29 @@ function fail(message) {
 function parseArgs(argv) {
   let check = false;
   let install = false;
+  let forceInstall = false;
   let version = null;
   let configPath = process.env.GOJONA_CONSUMERS_CONFIG ?? DEFAULT_CONFIG;
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
     if (arg === '--check') check = true;
     else if (arg === '--install') install = true;
-    else if (arg === '--version') version = argv[++i] ?? fail('--version requires a SemVer value');
+    else if (arg === '--force-install') {
+      install = true;
+      forceInstall = true;
+    } else if (arg === '--version')
+      version = argv[++i] ?? fail('--version requires a SemVer value');
     else if (arg.startsWith('--version=')) version = arg.slice('--version='.length);
     else if (arg === '--config') configPath = argv[++i] ?? fail('--config requires a path');
     else if (arg.startsWith('--config=')) configPath = arg.slice('--config='.length);
     else if (arg === '-h' || arg === '--help') {
       console.log(
-        'Usage: node scripts/sync-consumers.mjs [--version X.Y.Z] [--config PATH] [--check] [--install]',
+        'Usage: node scripts/sync-consumers.mjs [--version X.Y.Z] [--config PATH] [--check] [--install] [--force-install]',
       );
       process.exit(0);
     } else fail(`Unknown option: ${arg}`);
   }
-  return { check, install, version, configPath: path.resolve(configPath) };
+  return { check, install, forceInstall, version, configPath: path.resolve(configPath) };
 }
 
 function resolveTargetVersion(explicitVersion) {
@@ -97,12 +102,13 @@ for (const consumer of consumers) {
     const label = `${consumer.name}/${sub}${localTag}`;
     if (changed.length === 0) {
       console.log(`[sync-consumers] OK   ${label} (already ${targetRange})`);
-      continue;
+      if (opts.check || !opts.forceInstall) continue;
+    } else {
+      driftCount += changed.length;
+      console.log(
+        `[sync-consumers] ${opts.check ? 'DRIFT' : 'SYNC '} ${label}: ${changed.join(', ')}`,
+      );
     }
-    driftCount += changed.length;
-    console.log(
-      `[sync-consumers] ${opts.check ? 'DRIFT' : 'SYNC '} ${label}: ${changed.join(', ')}`,
-    );
     if (!opts.check && opts.install) {
       const res = spawnSync('pnpm', ['install', '--no-frozen-lockfile'], {
         cwd: pkgDir,
