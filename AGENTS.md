@@ -18,7 +18,7 @@ Package-specific export, CSS, transport, and test conventions live in `packages/
 - **Transport & Origin Isolation**: Never call `window.ksu`, `window.__POCHITA_HOST__`, or raw `window.postMessage` outside `@gojona/bridge`. Keep `allowUrlOverride: false` in production builds and restrict `HostTransport` to explicit `allowedOrigins` (never wildcard `'*'`).
 - **State & Persistence Safety**: Treat `ENOENT` (`null`) as first-run initialization, but never overwrite disk configuration with defaults on transient read errors. Never perform bridge I/O inside React `setState` updaters. Daemon-backed hosts must defer theme synchronization (`syncEnabled={hydrated}`) until authoritative config is loaded.
 - **Accessibility, File Size & Language**: Every interactive control must have an accessible name (`aria-label` or `aria-labelledby`). Keep source files `<= 300` lines (hard limit `400`). Objective English in code/comments/commits/docs; Simplified Chinese (`zh-CN`) for user-facing UI copy. Never include device serials, hardware-specific specs, private IPs, or personal paths.
-- **Commit Messages**: Conventional Commits (`<type>(<scope>): <imperative summary>`, `<= 72` chars); add 2–5 concise bullets for multi-file or architectural commits.
+- **Commit Messages**: Conventional Commits (`<type>(<scope>): <imperative summary>`, `<= 72` chars); add 2–5 concise bullets for multi-file or architectural commits. Use one single message (`git commit -F -` / heredoc) with one blank line after the subject and single-line `- ` bullets without blank lines between bullets or multiple `-m` flags.
 
 ## Verification
 
