@@ -4,6 +4,17 @@ All notable changes to `gojona-kit` (`@gojona/*` packages) are documented in thi
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.0] - 2026-12-06
+
+### Changed
+
+- **`@gojona/ui` & `@gojona/config` & `@gojona/bridge` & `@gojona/sideveil-sdk`**: Neutralized theme, CSS class, storage, and helper identifiers from legacy `coloros-glass` / `pochita:*` / `createPochitaViteConfig` names to `frosted-glass`, `gk-*`, `gojona:*`, `GOJONA_KIT_ROOT`, and `createViteConfig`.
+- **`@gojona/ui`**: Added `--surface-track`, `--surface-pill-active`, and light-mode native-glass badge backing, deepened light-mode `--success-light` / `--warning-light` tokens, raised disabled control legibility on translucent glass, and consolidated narrow-drawer `MetricTile` stacking rules in `base.css`.
+
+### Added
+
+- Added `scripts/sync-consumers.mjs` to synchronize `@gojona/*` dependency ranges across registered local consumer repositories.
+
 ## [0.3.1] - 2026-11-27
 
 ### Fixed
